@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pavan Kumar Yeditha | Cascading hazards and multi-hazard risk</title>
 <meta name="description" content="Pavan Kumar Yeditha: PhD candidate at UPC Barcelona working on rainfall-triggered cascading hazards, flood–landslide interactions and multi-hazard risk assessment.">
-<script src="https://cdn.jsdelivr.net/npm/simple-icons@v14/icons/index.min.js"></script>
+<style>
 :root{
   --bg:#f5f8fa; --panel:#ffffff; --ink:#10242f; --muted:#52656f; --line:#d6e0e6;
   --accent:#1b6a8f; --accent-ink:#ffffff; --soft:#e6f0f5;
@@ -37,6 +37,36 @@ nav a:hover{color:var(--ink)}
 .btn{display:inline-block;padding:.55rem 1rem;border-radius:.5rem;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.95rem;background:var(--panel)}
 .btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn:hover{border-color:var(--accent)}
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.social-icon {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.orcid {
+    background-image: url("https://cdn.simpleicons.org/orcid/A6CE39");
+}
+
+.github {
+    background-image: url("https://cdn.simpleicons.org/github/181717");
+}
+
+.linkedin {
+    background-image: url("https://cdn.simpleicons.org/linkedin/0A66C2");
+}
+
+.youtube {
+    background-image: url("https://cdn.simpleicons.org/youtube/FF0000");
+}
 .facts{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
 .facts div{min-width:7rem}
 .facts b{display:block;font-family:var(--serif);font-size:1.5rem}
@@ -239,8 +269,6 @@ C.links.forEach(l => {
 });
 
 $("btns").innerHTML = b;
-$("btns").innerHTML = b;
-
 $("facts").innerHTML = C.facts.map(f => `<div><b>${f.value}</b><span>${f.label}</span></div>`).join("");
 $("themes").innerHTML = C.themes.map(t => `<div class="theme"><h3>${t.title}</h3><p>${t.text}</p></div>`).join("");
 
