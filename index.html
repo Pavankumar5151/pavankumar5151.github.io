@@ -1,2 +1,250 @@
-<h1>Hello
-  it works</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavan | Multi-hazard risk assessment</title>
+<meta name="description" content="Researcher in regional-scale multi-hazard risk assessment (floods and landslides) under data scarcity, with uncertainty quantification.">
+<style>
+:root{
+  --bg:#f5f8fa; --panel:#ffffff; --ink:#10242f; --muted:#52656f; --line:#d6e0e6;
+  --accent:#1b6a8f; --accent-ink:#ffffff; --soft:#e6f0f5;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1a21;--panel:#14232c;--ink:#e8f0f4;--muted:#9db1bb;--line:#263944;--accent:#6fb8da;--accent-ink:#0e1a21;--soft:#1a2f3a}
+}
+:root[data-theme="dark"]{--bg:#0e1a21;--panel:#14232c;--ink:#e8f0f4;--muted:#9db1bb;--line:#263944;--accent:#6fb8da;--accent-ink:#0e1a21;--soft:#1a2f3a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:1rem;height:3.5rem}
+header.top .brand{font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.92rem}
+nav a:hover{color:var(--ink)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:.5rem;padding:.3rem .6rem;cursor:pointer;font:inherit;font-size:.85rem}
+.hero{padding:4.5rem 0 3rem}
+.hero h1{font-family:var(--serif);font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.04;margin:0 0 .6rem;letter-spacing:-.02em}
+.hero .role{font-size:1.1rem;color:var(--muted);margin:0 0 1.4rem}
+.hero .pitch{font-family:var(--serif);font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.5;max-width:42rem;margin:0 0 1.8rem}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{display:inline-block;padding:.55rem 1rem;border-radius:.5rem;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.95rem;background:var(--panel)}
+.btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{border-color:var(--accent)}
+.facts{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.facts div{min-width:7rem}
+.facts b{display:block;font-family:var(--serif);font-size:1.5rem}
+.facts span{color:var(--muted);font-size:.9rem}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+section h2{font-family:var(--serif);font-size:1.9rem;margin:0 0 1.5rem;letter-spacing:-.01em}
+.themes{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.theme{background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:1.2rem}
+.theme h3{font-family:var(--serif);margin:0 0 .4rem;font-size:1.15rem}
+.theme p{margin:0;color:var(--muted)}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.6rem;background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:1.4rem;margin-bottom:1.4rem}
+.case h3{font-family:var(--serif);font-size:1.4rem;margin:0 0 .2rem}
+.case .place{color:var(--muted);margin:0 0 1rem}
+.case dl{margin:0}
+.case dt{font-weight:700;margin-top:.8rem}
+.case dd{margin:.1rem 0 0;color:var(--muted)}
+.fig{background:var(--soft);border:1px dashed var(--line);border-radius:.5rem;min-height:14rem;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:1rem;font-size:.9rem}
+.fig img{width:100%;height:auto;border-radius:.4rem;display:block}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{display:grid;grid-template-columns:4rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.pubs .yr{color:var(--muted)}
+.pubs .venue{color:var(--muted);font-size:.93rem}
+.skills{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.skills h3{font-size:1rem;margin:0 0 .5rem}
+.skills ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{padding:.7rem 0 .7rem 1.1rem;border-left:2px solid var(--line)}
+.tl b{display:block}
+.tl span{color:var(--muted);font-size:.93rem}
+footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.93rem}
+@media (max-width:42rem){
+  .case{grid-template-columns:1fr}
+  nav{display:none}
+  .hero{padding-top:3rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<script>
+/* ============ EDIT YOUR CONTENT HERE (everything on the page comes from this block) ============ */
+const CONFIG = {
+  name: "Pavan [Surname]",
+  role: "PhD candidate, Erasmus Mundus joint doctorate in natural hazard risk assessment, UPC Barcelona",
+  pitch: "I assess flood and landslide risk at regional scale where data are scarce, and I quantify how uncertain the results are.",
+  email: "your.email@example.com",
+  cv: "cv.pdf",            // upload a file with this name, or set to "" to hide the button
+  links: [
+    { label: "Google Scholar", url: "https://scholar.google.com/" },
+    { label: "ORCID",          url: "https://orcid.org/" },
+    { label: "GitHub",         url: "https://github.com/Pavankumar5151" },
+    { label: "LinkedIn",       url: "https://www.linkedin.com/" }
+  ],
+  facts: [
+    { value: "7",   label: "h-index" },
+    { value: "264", label: "citations" },
+    { value: "PARATUS", label: "Horizon Europe project 101073954" }
+  ],
+  themes: [
+    { title: "Multi-hazard risk",       text: "Combining flood and landslide hazard, exposure and loss into one regional risk picture." },
+    { title: "Data-scarce regions",     text: "Methods that still work where observations, records and calibration data are limited." },
+    { title: "Uncertainty quantification", text: "Showing how input, model and parameter uncertainty carry through to the final risk estimate." }
+  ],
+  cases: [
+    {
+      title: "Saint Vincent",
+      place: "Caribbean small island developing state",
+      problem: "[One sentence: the risk question and why data are limited here.]",
+      method: "[One sentence: data, models and how uncertainty is handled.]",
+      result: "[One sentence: your headline finding, with a number if you can.]",
+      img: "",              // e.g. "images/saint-vincent.png"
+      link: ""              // paper or code link
+    },
+    {
+      title: "Catalonia, Storm Gloria",
+      place: "Spain, January 2020",
+      problem: "[One sentence: what you wanted to estimate for this storm.]",
+      method: "[One sentence: hydraulic and landslide modelling, loss validation.]",
+      result: "[One sentence: how well modelled losses matched observed losses.]",
+      img: "",
+      link: ""
+    }
+  ],
+  pubs: [
+    { year: "2026", title: "[Paper title]", venue: "[Journal, status]", url: "" },
+    { year: "2020", title: "[Paper title]", venue: "Chaos", url: "" }
+  ],
+  skills: {
+    "Hazard modelling":   ["Flood modelling (1D/2D)", "Landslide susceptibility and thresholds", "Multi-hazard loss assessment"],
+    "Methods":            ["Uncertainty quantification", "Neural networks", "Hydroinformatics"],
+    "Software":           ["Python (geospatial pipelines)", "MATLAB", "GIS"]
+  },
+  background: [
+    { title: "PhD, natural hazard risk assessment", place: "Erasmus Mundus joint doctorate, UPC Barcelona" },
+    { title: "Hydroinformatics researcher",         place: "2 years" },
+    { title: "Thesis internship",                   place: "Deltares, 1D/2D dam modelling of the Kaveri River" },
+    { title: "MSc Flood Risk Management",           place: "Erasmus Mundus: TU Delft, UPC, KU Leuven, Ljubljana" },
+    { title: "BEng Civil Engineering",              place: "India" }
+  ]
+};
+/* ============ END OF CONTENT ============ */
+</script>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" id="brand"></a>
+    <nav>
+      <a href="#research">Research</a>
+      <a href="#cases">Case studies</a>
+      <a href="#pubs">Publications</a>
+      <a href="#skills">Skills</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme" type="button" aria-label="Switch colour theme">Theme</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1 id="name"></h1>
+      <p class="role" id="role"></p>
+      <p class="pitch" id="pitch"></p>
+      <div class="btns" id="btns"></div>
+      <div class="facts" id="facts"></div>
+    </div>
+  </div>
+
+  <section id="research"><div class="wrap">
+    <h2>Research</h2>
+    <div class="themes" id="themes"></div>
+  </div></section>
+
+  <section id="cases"><div class="wrap">
+    <h2>Case studies</h2>
+    <div id="caseList"></div>
+  </div></section>
+
+  <section id="pubs"><div class="wrap">
+    <h2>Publications</h2>
+    <ul class="pubs" id="pubList"></ul>
+  </div></section>
+
+  <section id="skills"><div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills" id="skillList"></div>
+  </div></section>
+
+  <section id="background"><div class="wrap">
+    <h2>Background</h2>
+    <ul class="tl" id="tl"></ul>
+  </div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2 style="font-family:var(--serif);font-size:1.5rem;color:var(--ink);margin:0 0 .5rem">Contact</h2>
+  <p>I am looking for postdoctoral positions in natural hazard and risk research. Email me at <a id="mail"></a>.</p>
+  <p id="copy"></p>
+</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const C = CONFIG;
+document.title = C.name + " | Multi-hazard risk assessment";
+$("brand").textContent = C.name;
+$("name").textContent = C.name;
+$("role").textContent = C.role;
+$("pitch").textContent = C.pitch;
+$("mail").textContent = C.email; $("mail").href = "mailto:" + C.email;
+$("copy").textContent = "© " + new Date().getFullYear() + " " + C.name;
+
+let b = "";
+if (C.cv) b += `<a class="btn main" href="${C.cv}">Download CV</a>`;
+C.links.forEach(l => b += `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`);
+$("btns").innerHTML = b;
+
+$("facts").innerHTML = C.facts.map(f => `<div><b>${f.value}</b><span>${f.label}</span></div>`).join("");
+$("themes").innerHTML = C.themes.map(t => `<div class="theme"><h3>${t.title}</h3><p>${t.text}</p></div>`).join("");
+
+$("caseList").innerHTML = C.cases.map(c => `
+  <article class="case">
+    <div>
+      <h3>${c.title}</h3><p class="place">${c.place}</p>
+      <dl><dt>Problem</dt><dd>${c.problem}</dd><dt>Method</dt><dd>${c.method}</dd><dt>Result</dt><dd>${c.result}</dd></dl>
+      ${c.link ? `<p><a href="${c.link}" target="_blank" rel="noopener">Read the paper or code</a></p>` : ""}
+    </div>
+    <div class="fig">${c.img ? `<img src="${c.img}" alt="Key figure for ${c.title}">` : "Add a key figure here (map, uncertainty plot or workflow)"}</div>
+  </article>`).join("");
+
+$("pubList").innerHTML = C.pubs.map(p => `
+  <li><span class="yr">${p.year}</span><div>${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">${p.title}</a>` : p.title}<div class="venue">${p.venue}</div></div></li>`).join("");
+
+$("skillList").innerHTML = Object.entries(C.skills).map(([g, items]) =>
+  `<div><h3>${g}</h3><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("");
+
+$("tl").innerHTML = C.background.map(x => `<li><b>${x.title}</b><span>${x.place}</span></li>`).join("");
+
+/* theme switch: follows the device by default, click to force light or dark */
+const root = document.documentElement;
+const saved = (() => { try { return localStorage.getItem("theme"); } catch (e) { return null; } })();
+if (saved) root.dataset.theme = saved;
+$("theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>
