@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavan Kumar Yeditha | Cascading hazards and multi-hazard risk</title>
+<meta name="description" content="Pavan Kumar Yeditha: PhD candidate at UPC Barcelona working on rainfall-triggered cascading hazards, flood–landslide interactions and multi-hazard risk assessment.">
+<style>
+:root{
+  --bg:#f5f8fa; --panel:#ffffff; --ink:#10242f; --muted:#52656f; --line:#d6e0e6;
+  --accent:#1b6a8f; --accent-ink:#ffffff; --soft:#e6f0f5;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1a21;--panel:#14232c;--ink:#e8f0f4;--muted:#9db1bb;--line:#263944;--accent:#6fb8da;--accent-ink:#0e1a21;--soft:#1a2f3a}
+}
+:root[data-theme="dark"]{--bg:#0e1a21;--panel:#14232c;--ink:#e8f0f4;--muted:#9db1bb;--line:#263944;--accent:#6fb8da;--accent-ink:#0e1a21;--soft:#1a2f3a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:1rem;height:3.5rem}
+header.top .brand{font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.92rem}
+nav a:hover{color:var(--ink)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:.5rem;padding:.3rem .6rem;cursor:pointer;font:inherit;font-size:.85rem}
+.hero{padding:4.5rem 0 3rem}
+.hero h1{font-family:var(--serif);font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.04;margin:0 0 .6rem;letter-spacing:-.02em}
+.hero .role{font-size:1.1rem;color:var(--muted);margin:0 0 1.4rem}
+.hero .pitch{font-family:var(--serif);font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.5;max-width:42rem;margin:0 0 1.8rem}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{display:inline-block;padding:.55rem 1rem;border-radius:.5rem;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.95rem;background:var(--panel)}
+.btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{border-color:var(--accent)}
+.facts{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.facts div{min-width:7rem}
+.facts b{display:block;font-family:var(--serif);font-size:1.5rem}
+.facts span{color:var(--muted);font-size:.9rem}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+section h2{font-family:var(--serif);font-size:1.9rem;margin:0 0 1.5rem;letter-spacing:-.01em}
+.themes{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.theme{background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:1.2rem}
+.theme h3{font-family:var(--serif);margin:0 0 .4rem;font-size:1.15rem}
+.theme p{margin:0;color:var(--muted)}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.6rem;background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:1.4rem;margin-bottom:1.4rem}
+.case h3{font-family:var(--serif);font-size:1.4rem;margin:0 0 .2rem}
+.case .place{color:var(--muted);margin:0 0 1rem}
+.case dl{margin:0}
+.case dt{font-weight:700;margin-top:.8rem}
+.case dd{margin:.1rem 0 0;color:var(--muted)}
+.fig{background:var(--soft);border:1px dashed var(--line);border-radius:.5rem;min-height:14rem;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:1rem;font-size:.9rem}
+.fig img{width:100%;height:auto;border-radius:.4rem;display:block}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{display:grid;grid-template-columns:4rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.pubs .yr{color:var(--muted)}
+.pubs .venue{color:var(--muted);font-size:.93rem}
+.skills{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.skills h3{font-size:1rem;margin:0 0 .5rem}
+.skills ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{padding:.7rem 0 .7rem 1.1rem;border-left:2px solid var(--line)}
+.tl b{display:block}
+.tl span{color:var(--muted);font-size:.93rem}
+footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.93rem}
+@media (max-width:42rem){
+  .case{grid-template-columns:1fr}
+  nav{display:none}
+  .hero{padding-top:3rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<script>
+/* ============ EDIT YOUR CONTENT HERE (everything on the page comes from this block) ============ */
+const CONFIG = {
+  name: "Pavan Kumar Yeditha",
+  role: "PhD candidate in Civil Engineering, Universitat Politècnica de Catalunya (UPC), Barcelona",
+  pitch: "I model how rainfall triggers floods, landslides and sediment flows that cascade into one another, and I quantify the uncertainty in the resulting risk.",
+  email: "yeditha.pavan@upc.edu",   // UPC address will stop working after the PhD; switch to a permanent one
+  cv: "cv.pdf",            // upload a file with this name, or set to "" to hide the button
+  links: [
+    { label: "Google Scholar", url: "https://scholar.google.com/" },   // replace with your profile URL
+    { label: "ORCID",          url: "https://orcid.org/" },            // replace with your profile URL
+    { label: "GitHub",         url: "https://github.com/Pavankumar5151" },
+    { label: "LinkedIn",       url: "https://www.linkedin.com/" },     // replace with your profile URL
+    { label: "YouTube",        url: "https://www.youtube.com/" }       // replace with your channel URL
+  ],
+  facts: [
+    { value: "6",       label: "peer-reviewed journal articles" },
+    { value: "2",       label: "manuscripts under review" },
+    { value: "PARATUS", label: "EU Horizon Europe project, 2022–2026" }
+  ],
+  themes: [
+    { title: "Rainfall-triggered cascading hazards", text: "How rainfall-triggered landslides, floods and sediment processes interact and amplify one another across a basin." },
+    { title: "Multi-hazard impact and risk",         text: "Scenario-based assessment of what flood, landslide and sediment processes mean for exposed elements at risk." },
+    { title: "Uncertainty and climate scenarios",    text: "Tracing how input data, model configuration and alternative hazard scenarios change the result." },
+    { title: "Satellite and climate data",           text: "Using GPM IMERG, ERA5 and CHIRPS with machine learning to forecast and downscale precipitation where gauges are sparse." }
+  ],
+  cases: [
+    {
+      title: "Saint Vincent Island",
+      place: "Caribbean island case study",
+      problem: "Estimate the combined impact of flood, landslide and sediment-related processes on exposed elements across an island.",
+      method: "SIMHIA, a scenario-based multi-hazard impact assessment framework built on satellite precipitation, reanalysis, terrain data and hydrological modelling, with uncertainty assessment.",
+      result: "[Add your headline result here, ideally with a number.]",
+      img: "",              // e.g. "images/saint-vincent.png"
+      link: ""              // paper or code link
+    },
+    {
+      title: "Tordera basin",
+      place: "Catalonia, Spain",
+      problem: "Assess cascading hazards induced by rainfall-triggered landslides at regional scale, including their interaction with floods.",
+      method: "A regional-scale modelling framework integrating flood and landslide processes and their interactions.",
+      result: "[Add your headline result here, ideally with a number.]",
+      img: "",
+      link: ""
+    }
+  ],
+  pubs: [
+    { year: "2026", title: "A Scenario-based Framework for Integrated Multi-hazard Impact Assessment: Application to Saint Vincent Island", venue: "Yeditha, Abancó, Hürlimann, Prasetya, Van Westen, Van den Bout. International Journal of Disaster Risk Reduction. Under review.", url: "" },
+    { year: "2025", title: "A Regional-scale Framework to Assess Cascading Hazards Induced by Rainfall-triggered Landslides: Application to the Tordera Basin (Spain)", venue: "Yeditha, Abancó, Hürlimann, Berenguer. Geoenvironmental Disasters. Under review.", url: "" },
+    { year: "2023", title: "Development of monthly scale precipitation-forecasting model for Indian subcontinent using wavelet-based deep learning approach", venue: "Yeditha, Anusha, Nandikanti, Rathinasamy. Water, 15(18), 3244.", url: "" },
+    { year: "2022", title: "Investigation of satellite precipitation product-driven rainfall-runoff model using deep learning approaches in two catchments of India", venue: "Yeditha, Rathinasamy, Neelamsetty, Bhattacharya, Agarwal. Journal of Hydroinformatics.", url: "" },
+    { year: "2022", title: "Multi-scale investigation on streamflow temporal variability and its connection to global climate indices", venue: "Yeditha, Pant, Rathinasamy, Agarwal. Journal of Water and Climate Change.", url: "" },
+    { year: "2021", title: "Intercomparison of downscaling methods for daily precipitation with emphasis on wavelet-based hybrid models", venue: "Kumar, Maheswaran, Agarwal, Sivakumar. Journal of Hydrology, 599, 126373.", url: "" },
+    { year: "2020", title: "Forecasting extreme flood events using satellite precipitation products and wavelet-based machine learning", venue: "Yeditha, Kasi, Rathinasamy, Agarwal. Chaos, 30(6), 063115.", url: "" },
+    { year: "2020", title: "Wavelet entropy-based evaluation of intrinsic predictability of time series", venue: "Guntu, Yeditha, Rathinasamy, Perc, Marwan, Kurths, Agarwal. Chaos, 30(3), 033117.", url: "" }
+  ],
+  skills: {
+    "Programming":                     ["Python, MATLAB, R", "Scientific computing and numerical analysis", "Machine learning and deep learning"],
+    "Geospatial analysis":             ["QGIS, ArcGIS, GDAL", "Rasterio, GeoPandas, Shapely", "Raster processing and terrain analysis"],
+    "Hydrological and hydraulic modelling": ["HEC-HMS, HEC-RAS, RIBASIM, Delft3D FM", "Rainfall–runoff modelling and flood propagation", "Sediment transport modelling"],
+    "Data and methods":                ["NumPy, Pandas, Xarray, NetCDF4, Matplotlib", "GPM IMERG, ERA5, CHIRPS", "Sensitivity and uncertainty analysis"],
+    "Languages":                       ["Telugu (native)", "English, Hindi", "Spanish (A1/A2)"]
+  },
+  background: [
+    { title: "Doctoral researcher, PhD in Civil Engineering", place: "UPC Barcelona, 2023 to Feb 2027 (expected)" },
+    { title: "PARATUS, EU Horizon Europe project", place: "Integrated multi-hazard impact assessment and uncertainty quantification, Oct 2022 to Sep 2026" },
+    { title: "LANDSCADE, Spanish National Research Project (AEI)", place: "Rainfall–flood–landslide interactions and multi-hazard risk" },
+    { title: "Research intern", place: "Deltares, The Netherlands, 2022: reservoir operation and flood propagation in the Cauvery River basin with Delft3D FM" },
+    { title: "MSc in Flood Risk Management", place: "Erasmus Mundus: TU Dresden, IHE Delft, UPC, University of Ljubljana, 2020–2022" },
+    { title: "Research fellow, DST-INSPIRE project", place: "MVGR College of Engineering, India, 2018–2020: flood and precipitation forecasting with wavelet-hybrid machine learning" },
+    { title: "BTech in Civil Engineering", place: "MVGR College of Engineering, India, 2015–2018" }
+  ]
+};
+/* ============ END OF CONTENT ============ */
+</script>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" id="brand"></a>
+    <nav>
+      <a href="#research">Research</a>
+      <a href="#cases">Case studies</a>
+      <a href="#pubs">Publications</a>
+      <a href="#skills">Skills</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme" type="button" aria-label="Switch colour theme">Theme</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1 id="name"></h1>
+      <p class="role" id="role"></p>
+      <p class="pitch" id="pitch"></p>
+      <div class="btns" id="btns"></div>
+      <div class="facts" id="facts"></div>
+    </div>
+  </div>
+
+  <section id="research"><div class="wrap">
+    <h2>Research</h2>
+    <div class="themes" id="themes"></div>
+  </div></section>
+
+  <section id="cases"><div class="wrap">
+    <h2>Case studies</h2>
+    <div id="caseList"></div>
+  </div></section>
+
+  <section id="pubs"><div class="wrap">
+    <h2>Publications</h2>
+    <ul class="pubs" id="pubList"></ul>
+  </div></section>
+
+  <section id="skills"><div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills" id="skillList"></div>
+  </div></section>
+
+  <section id="background"><div class="wrap">
+    <h2>Background</h2>
+    <ul class="tl" id="tl"></ul>
+  </div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2 style="font-family:var(--serif);font-size:1.5rem;color:var(--ink);margin:0 0 .5rem">Contact</h2>
+  <p>I am looking for postdoctoral positions in natural hazard and risk research. Email me at <a id="mail"></a>.</p>
+  <p id="copy"></p>
+</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const C = CONFIG;
+document.title = C.name + " | Cascading hazards and multi-hazard risk";
+$("brand").textContent = C.name;
+$("name").textContent = C.name;
+$("role").textContent = C.role;
+$("pitch").textContent = C.pitch;
+$("mail").textContent = C.email; $("mail").href = "mailto:" + C.email;
+$("copy").textContent = "© " + new Date().getFullYear() + " " + C.name;
+
+let b = "";
+if (C.cv) b += `<a class="btn main" href="${C.cv}">Download CV</a>`;
+C.links.forEach(l => b += `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`);
+$("btns").innerHTML = b;
+
+$("facts").innerHTML = C.facts.map(f => `<div><b>${f.value}</b><span>${f.label}</span></div>`).join("");
+$("themes").innerHTML = C.themes.map(t => `<div class="theme"><h3>${t.title}</h3><p>${t.text}</p></div>`).join("");
+
+$("caseList").innerHTML = C.cases.map(c => `
+  <article class="case">
+    <div>
+      <h3>${c.title}</h3><p class="place">${c.place}</p>
+      <dl><dt>Problem</dt><dd>${c.problem}</dd><dt>Method</dt><dd>${c.method}</dd><dt>Result</dt><dd>${c.result}</dd></dl>
+      ${c.link ? `<p><a href="${c.link}" target="_blank" rel="noopener">Read the paper or code</a></p>` : ""}
+    </div>
+    <div class="fig">${c.img ? `<img src="${c.img}" alt="Key figure for ${c.title}">` : "Add a key figure here (map, uncertainty plot or workflow)"}</div>
+  </article>`).join("");
+
+$("pubList").innerHTML = C.pubs.map(p => `
+  <li><span class="yr">${p.year}</span><div>${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">${p.title}</a>` : p.title}<div class="venue">${p.venue}</div></div></li>`).join("");
+
+$("skillList").innerHTML = Object.entries(C.skills).map(([g, items]) =>
+  `<div><h3>${g}</h3><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("");
+
+$("tl").innerHTML = C.background.map(x => `<li><b>${x.title}</b><span>${x.place}</span></li>`).join("");
+
+/* theme switch: follows the device by default, click to force light or dark */
+const root = document.documentElement;
+const saved = (() => { try { return localStorage.getItem("theme"); } catch (e) { return null; } })();
+if (saved) root.dataset.theme = saved;
+$("theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>
