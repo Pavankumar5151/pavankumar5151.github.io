@@ -86,11 +86,11 @@ const CONFIG = {
   email: "yeditha.pavan@upc.edu",   // UPC address will stop working after the PhD; switch to a permanent one
   cv: "cv.pdf",            // upload a file with this name, or set to "" to hide the button
   links: [
-    { label: "Google Scholar", url: "https://scholar.google.com/citations?user=V9JaPnoAAAAJ&hl=en" },   // replace with your profile URL
-    { label: "ORCID",          url: "https://orcid.org/0000-0002-1657-8507" },            // replace with your profile URL
-    { label: "GitHub",         url: "https://github.com/Pavankumar5151" },
-    { label: "LinkedIn",       url: "https://www.linkedin.com/in/pavan-kumar-yeditha-06a638123/" },     // replace with your profile URL
-    { label: "YouTube",        url: "https://www.youtube.com/@myknowledgespace" }       // replace with your channel URL
+    { label: "Google Scholar", icon: "google-scholar",  url: "https://scholar.google.com/citations?user=V9JaPnoAAAAJ&hl=en" },   // replace with your profile URL
+    { label: "ORCID", icon: "orcid",         url: "https://orcid.org/0000-0002-1657-8507" },            // replace with your profile URL
+    { label: "GitHub",   icon: "github",       url: "https://github.com/Pavankumar5151" },
+    { label: "LinkedIn",  icon: "linkedin",     url: "https://www.linkedin.com/in/pavan-kumar-yeditha-06a638123/" },     // replace with your profile URL
+    { label: "YouTube",  icon: "youtube",      url: "https://www.youtube.com/@myknowledgespace" }       // replace with your channel URL
   ],
   facts: [
     { value: "7",       label: "Peer-reviewed journal articles" },
@@ -224,8 +224,21 @@ $("mail").textContent = C.email; $("mail").href = "mailto:" + C.email;
 $("copy").textContent = "© " + new Date().getFullYear() + " " + C.name;
 
 let b = "";
-if (C.cv) b += `<a class="btn main" href="${C.cv}">Download CV</a>`;
-C.links.forEach(l => b += `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`);
+
+if (C.cv) {
+  b += `<a class="btn main" href="${C.cv}">Download CV</a>`;
+}
+
+C.links.forEach(l => {
+  b += `
+    <a class="btn social-link" href="${l.url}" target="_blank" rel="noopener">
+      <span class="social-icon ${l.icon}"></span>
+      ${l.label}
+    </a>
+  `;
+});
+
+$("btns").innerHTML = b;
 $("btns").innerHTML = b;
 
 $("facts").innerHTML = C.facts.map(f => `<div><b>${f.value}</b><span>${f.label}</span></div>`).join("");
