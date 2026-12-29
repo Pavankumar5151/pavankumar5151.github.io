@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Chosen Palette: Rich Theme Switcher (Default: Coastal Mist; Options: Warm Sand, Botanical Sage, Soft Slate) persisted in localStorage, updating backgrounds, cards, washes, accents, and Chart.js visualizations. -->
-<!-- Application Structure Plan: Thematic single-page interactive portfolio designed for postdoctoral committees and research collaborators. Moves from an executive overview and summary KPIs into (1) an institutional emblem strip for all career/education affiliations (UPC, Deltares, MVGR, TU Dresden, IHE Delft, University of Ljubljana), (2) an interactive 4-stage Cascading Hazard Chain diagram with cross-links to the Publications Explorer, (3) interactive Research Analytics via Chart.js canvases, (4) a tabbed Case Studies & Funded Projects explorer (Tordera Basin, Saint Vincent Island, Cauvery Basin, PARATUS, LANDSCADE), (5) a searchable, multi-filter Publications Explorer with one-click plain-text & BibTeX citation copy plus DOI lookup links, (6) a Career Journey, Education & Technical Expertise matrix with institutional badges, and (7) Contact (no phone number) with styled emblem links for LinkedIn, Google Scholar, ORCID, YouTube (My Knowledge Space), and GitHub. -->
+<!-- Application Structure Plan: Thematic single-page interactive portfolio designed for postdoctoral committees and research collaborators. Moves from an executive overview and summary KPIs into (1) an institutional emblem strip for all career/education affiliations (UPC, Deltares, MVGR, TU Dresden, IHE Delft, University of Ljubljana), (2) an interactive 4-stage Cascading Hazard Chain diagram with cross-links to the Publications Explorer, (3) interactive Research Analytics via Chart.js canvases, (4) a tabbed Case Studies & Funded Projects explorer (Tordera Basin, Saint Vincent Island, Cauvery Basin, PARATUS, LANDSCADE), (5) a searchable, multi-filter Publications Explorer with one-click plain-text & BibTeX citation copy plus direct DOI links, (6) a Career Journey, Education & Technical Expertise matrix with institutional badges, and (7) Contact (no phone number) with styled emblem links for LinkedIn, Google Scholar, ORCID, YouTube (My Knowledge Space), and GitHub. -->
 <!-- Visualization & Content Choices: 1) Profile KPIs -> Goal: Inform -> Styled HTML stat cards. 2) Institutional & Profile Badges -> Goal: Inform/Identify -> Styled HTML/CSS typographic monogram emblems (NO SVG). 3) Cascading Hazard Chain -> Goal: Organize/Relationships -> Responsive HTML/CSS/Tailwind 4-stage flow with dynamic detail panel and cross-filter button to Publications. 4) Publications Timeline -> Goal: Change/Compare -> Chart.js Stacked Bar Chart (Canvas) synced to active theme. 5) Research Domain Split -> Goal: Inform/Compare -> Chart.js Doughnut Chart (Canvas) synced to active theme with count + percentage tooltips. 6) Case Studies Switcher -> Goal: Compare -> JS-powered tab panel. 7) Publications Explorer -> Goal: Organize -> Filterable HTML list with JS state, plain-text/BibTeX copy, and DOI links. -->
 <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 <html lang="en">
@@ -466,7 +466,7 @@
           <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Scholarly Output</p>
           <h2 class="mt-1 font-serif text-3xl font-semibold text-ink sm:text-4xl">Publications Explorer</h2>
           <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
-            Filter all eight peer-reviewed and under-review manuscripts by status, research theme, or keyword. Copy formatted plain-text or BibTeX citations, or open the DOI lookup link on published journal articles.
+            Filter all eight peer-reviewed and under-review manuscripts by status, research theme, or keyword. Copy formatted plain-text or BibTeX citations, or open the DOI link on published journal articles.
           </p>
         </div>
 
@@ -796,6 +796,7 @@
           year: "2026",
           status: "review",
           topic: "cascading",
+          doi: "",
           title: "A Scenario-based Framework for Integrated Multi-hazard Impact Assessment: Application to Saint Vincent Island",
           authors: "Yeditha, P.K.; Abancó, C.; Hürlimann, M.; Prasetya, S.R.; Van Westen, C.; Van de Bout, B.",
           journal: "International Journal of Disaster Risk Reduction",
@@ -806,6 +807,7 @@
           year: "2025",
           status: "review",
           topic: "cascading",
+          doi: "",
           title: "A Regional-scale Framework to Assess Cascading Hazards Induced by Rainfall-triggered Landslides: Application to the Tordera Basin (Spain)",
           authors: "Yeditha, P.K.; Abancó, C.; Hürlimann, M.; Berenguer, M.",
           journal: "Geoenvironmental Disasters",
@@ -816,6 +818,7 @@
           year: "2023",
           status: "published",
           topic: "hydroinformatics",
+          doi: "10.3390/w15183244",
           title: "Development of monthly scale precipitation-forecasting model for Indian subcontinent using wavelet-based deep learning approach",
           authors: "Yeditha, P.K.; Anusha, G.S.; Nandikanti, S.S.S.; Rathinasamy, M.",
           journal: "Water",
@@ -826,6 +829,7 @@
           year: "2022",
           status: "published",
           topic: "hydroinformatics",
+          doi: "",
           title: "Investigation of satellite precipitation product-driven rainfall-runoff model using deep learning approaches in two catchments of India",
           authors: "Yeditha, P.K.; Rathinasamy, M.; Neelamsetty, S.S.; Bhattacharya, B.; Agarwal, A.",
           journal: "Journal of Hydroinformatics",
@@ -836,6 +840,7 @@
           year: "2022",
           status: "published",
           topic: "climate",
+          doi: "",
           title: "Multi-scale investigation on streamflow temporal variability and its connection to global climate indices",
           authors: "Yeditha, P.K.; Pant, T.; Rathinasamy, M.; Agarwal, A.",
           journal: "Journal of Water and Climate Change",
@@ -846,6 +851,7 @@
           year: "2021",
           status: "published",
           topic: "climate",
+          doi: "10.1016/j.jhydrol.2021.126373",
           title: "Intercomparison of downscaling methods for daily precipitation with emphasis on wavelet-based hybrid models",
           authors: "Kumar, Y.P.; Maheswaran, R.; Agarwal, A.; Sivakumar, B.",
           journal: "Journal of Hydrology",
@@ -856,6 +862,7 @@
           year: "2020",
           status: "published",
           topic: "hydroinformatics",
+          doi: "10.1063/5.0005161",
           title: "Forecasting extreme flood events using satellite precipitation products and wavelet-based machine learning",
           authors: "Yeditha, P.K.; Kasi, V.; Rathinasamy, M.; Agarwal, A.",
           journal: "Chaos",
@@ -866,6 +873,7 @@
           year: "2020",
           status: "published",
           topic: "climate",
+          doi: "10.1063/1.5145055",
           title: "Wavelet entropy-based evaluation of intrinsic predictability of time series",
           authors: "Guntu, R.K.; Yeditha, P.K.; Rathinasamy, M.; Perc, M.; Marwan, N.; Kurths, J.; Agarwal, A.",
           journal: "Chaos",
@@ -885,6 +893,7 @@
           "  author={" + p.authors.replace(/;\s*/g, " and ") + "},\n" +
           "  journal={" + p.journal + "},\n" +
           "  year={" + p.year + "}" +
+          (p.doi ? ",\n  doi={" + p.doi + "}" : "") +
           (p.status === "review" ? ",\n  note={Under review}" : "") +
           "\n}";
       }
@@ -971,7 +980,7 @@
         const filtered = publications.filter((p) => {
           const okStatus = pubStatus === "all" || p.status === pubStatus;
           const okTopic = pubTopic === "all" || p.topic === pubTopic;
-          const okQuery = !q || p.text.toLowerCase().includes(q) || p.year.includes(q);
+          const okQuery = !q || p.text.toLowerCase().includes(q) || p.year.includes(q) || (p.doi && p.doi.toLowerCase().includes(q));
           return okStatus && okTopic && okQuery;
         });
 
@@ -981,8 +990,14 @@
           li.className = "rounded-xl border border-line bg-surface p-4 sm:p-5";
           const statusClass = p.status === "published" ? "bg-hydroSoft text-hydro" : "bg-amberTag text-amberInk";
           const statusText = p.status === "published" ? "Published" : "Under Review";
-          const doiLink = p.status === "published"
-            ? '<a href="https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title) + '" target="_blank" rel="noopener noreferrer" class="no-print rounded-lg border border-hydro bg-hydroSoft px-2.5 py-1 text-xs font-semibold text-hydro hover:bg-hydro hover:text-white transition-colors">Find DOI ↗</a>'
+          let doiLink = "";
+          if (p.doi) {
+            doiLink = '<a href="https://doi.org/' + p.doi + '" target="_blank" rel="noopener noreferrer" class="no-print rounded-lg border border-hydro bg-hydroSoft px-2.5 py-1 text-xs font-semibold text-hydro hover:bg-hydro hover:text-white transition-colors">DOI ↗</a>';
+          } else if (p.status === "published") {
+            doiLink = '<a href="https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title) + '" target="_blank" rel="noopener noreferrer" class="no-print rounded-lg border border-hydro bg-hydroSoft px-2.5 py-1 text-xs font-semibold text-hydro hover:bg-hydro hover:text-white transition-colors">Find DOI ↗</a>';
+          }
+          const doiLine = p.doi
+            ? '<div class="mt-1.5 text-xs text-muted">DOI: <a href="https://doi.org/' + p.doi + '" target="_blank" rel="noopener noreferrer" class="font-medium text-hydro hover:underline">' + p.doi + '</a></div>'
             : "";
           li.innerHTML =
             '<div class="flex flex-wrap items-center justify-between gap-2">' +
@@ -997,9 +1012,10 @@
                 '<button type="button" class="bibtex-copy no-print rounded-lg border border-line bg-paper px-2.5 py-1 text-xs font-medium text-ink hover:border-hydro hover:text-hydro">BibTeX</button>' +
               '</div>' +
             '</div>' +
-            '<p class="mt-2.5 text-sm leading-relaxed text-ink">' + p.text + '</p>';
+            '<p class="mt-2.5 text-sm leading-relaxed text-ink">' + p.text + '</p>' +
+            doiLine;
           li.querySelector(".cite-copy").addEventListener("click", (e) => {
-            const ok = copyText(p.text);
+            const ok = copyText(p.text + (p.doi ? " https://doi.org/" + p.doi : ""));
             e.target.textContent = ok ? "Copied!" : "Copy manually";
             window.setTimeout(() => { e.target.textContent = "Copy Citation"; }, 1600);
           });
