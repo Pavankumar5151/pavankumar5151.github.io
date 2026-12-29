@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Chosen Palette: Rich Theme Switcher (Default: Coastal Mist; Options: Warm Sand, Botanical Sage, Soft Slate) persisted in localStorage, updating backgrounds, cards, washes, accents, and Chart.js visualizations. -->
-<!-- Application Structure Plan: Thematic single-page interactive portfolio designed for postdoctoral committees, LinkedIn visitors, and research collaborators. Moves from an executive overview and summary KPIs into (1) an institutional emblem strip for all career/education affiliations (UPC, Deltares, MVGR, TU Dresden, IHE Delft, University of Ljubljana), (2) an interactive 4-stage Cascading Hazard Chain diagram with cross-links to the Publications Explorer, (3) interactive Research Analytics via Chart.js canvases, (4) a tabbed Case Studies & Funded Projects explorer (Tordera Basin, Saint Vincent Island, Cauvery Basin, PARATUS, LANDSCADE), (5) a searchable, multi-filter Publications Explorer with one-click plain-text & BibTeX citation copy plus direct DOI links, (6) a Career Journey, Education & Technical Expertise matrix with institutional badges, and (7) Contact (no phone number) with styled emblem links for LinkedIn, Google Scholar, ORCID, YouTube (My Knowledge Space), and GitHub powered by a single profile-link config. -->
-<!-- Visualization & Content Choices: 1) Profile KPIs -> Goal: Inform -> Styled HTML stat cards. 2) Institutional & Profile Badges -> Goal: Inform/Identify -> Styled HTML/CSS typographic monogram emblems (NO SVG). 3) Cascading Hazard Chain -> Goal: Organize/Relationships -> Responsive HTML/CSS/Tailwind 4-stage flow with dynamic detail panel and cross-filter button to Publications. 4) Publications Timeline -> Goal: Change/Compare -> Chart.js Stacked Bar Chart (Canvas) synced to active theme. 5) Research Domain Split -> Goal: Inform/Compare -> Chart.js Doughnut Chart (Canvas) synced to active theme with count + percentage tooltips. 6) Case Studies Switcher -> Goal: Compare -> JS-powered tab panel. 7) Publications Explorer -> Goal: Organize -> Filterable HTML list with JS state, plain-text/BibTeX copy, and DOI links. -->
+<!-- Application Structure Plan: Thematic single-page interactive portfolio designed for postdoctoral committees, LinkedIn visitors, and research collaborators. Moves from an executive overview and summary KPIs into (1) an institutional emblem strip, (2) an interactive 4-stage Cascading Hazard Chain diagram with cross-links to the Publications Explorer, (3) interactive Research Analytics via Chart.js canvases, (4) a tabbed Case Studies & Funded Projects explorer (including PARATUS deliverables D1.4–D4.4 and official grant numbers), (5) a searchable, multi-filter Publications Explorer with one-click plain-text & BibTeX citation copy plus direct DOI links, (6) a filterable Conference Contributions section (11 presentations from 2017–2025), (7) Career Journey (including Navayuga Engineering), Education & Technical Expertise matrix, and (8) Contact with styled emblem links for LinkedIn, Google Scholar, ORCID, YouTube, and GitHub. -->
+<!-- Visualization & Content Choices: 1) Profile KPIs -> Goal: Inform -> Styled HTML stat cards. 2) Institutional & Profile Badges -> Goal: Inform/Identify -> Styled HTML/CSS typographic monogram emblems (NO SVG). 3) Cascading Hazard Chain -> Goal: Organize/Relationships -> Responsive HTML/CSS/Tailwind 4-stage flow with dynamic detail panel and cross-filter button to Publications. 4) Publications Timeline -> Goal: Change/Compare -> Chart.js Stacked Bar Chart (Canvas) synced to active theme. 5) Research Domain Split -> Goal: Inform/Compare -> Chart.js Doughnut Chart (Canvas) synced to active theme with count + percentage tooltips. 6) Case Studies Switcher -> Goal: Compare -> JS-powered tab panel. 7) Publications & Conferences Explorers -> Goal: Organize -> Filterable HTML lists with JS state. -->
 <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 <html lang="en">
 <head>
@@ -12,7 +12,7 @@
   <meta name="author" content="Pavan Kumar Yeditha" />
   <meta property="og:site_name" content="Pavan Kumar Yeditha — Academic Portfolio" />
   <meta property="og:title" content="Pavan Kumar Yeditha — Cascading Hazards, Hydrology &amp; Hydroinformatics" />
-  <meta property="og:description" content="Doctoral research at UPC Barcelona, 6 peer-reviewed articles, 2 manuscripts under review, EU &amp; Spanish projects (PARATUS, LANDSCADE), and hydroinformatics expertise." />
+  <meta property="og:description" content="Doctoral research at UPC Barcelona, 6 peer-reviewed articles, 2 manuscripts under review, 11 conference contributions, EU &amp; Spanish projects (PARATUS, LANDSCADE), and hydroinformatics expertise." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pavankumar5151.github.io/" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -116,16 +116,17 @@
       <a href="#overview" class="font-serif text-lg font-semibold tracking-tight text-ink hover:text-hydro transition-colors">
         Pavan Kumar Yeditha
       </a>
-      <div class="hidden items-center gap-5 md:flex">
-        <nav aria-label="Primary navigation" class="flex items-center gap-5 text-sm font-medium text-muted">
+      <div class="hidden items-center gap-4 md:flex">
+        <nav aria-label="Primary navigation" class="flex items-center gap-4 text-sm font-medium text-muted">
           <a href="#framework" class="nav-link hover:text-hydro transition-colors">Hazard Chain</a>
           <a href="#analytics" class="nav-link hover:text-hydro transition-colors">Analytics</a>
-          <a href="#case-studies" class="nav-link hover:text-hydro transition-colors">Case Studies</a>
+          <a href="#case-studies" class="nav-link hover:text-hydro transition-colors">Projects</a>
           <a href="#publications" class="nav-link hover:text-hydro transition-colors">Publications</a>
+          <a href="#conferences" class="nav-link hover:text-hydro transition-colors">Conferences</a>
           <a href="#experience" class="nav-link hover:text-hydro transition-colors">Experience</a>
           <a href="#contact" class="rounded-lg bg-hydro px-3.5 py-1.5 text-white hover:bg-hydroDark transition-colors">Contact</a>
         </nav>
-        <div class="flex items-center gap-2 border-l border-line pl-4" title="Switch background &amp; surface theme">
+        <div class="flex items-center gap-2 border-l border-line pl-3" title="Switch background &amp; surface theme">
           <button type="button" data-theme="coastal" aria-label="Coastal Mist theme" class="theme-swatch flex h-5 w-5 overflow-hidden rounded-full border-2 border-ink" title="Coastal Mist">
             <span class="h-full w-1/2" style="background:#e2e8ea"></span>
             <span class="h-full w-1/2" style="background:#145c72"></span>
@@ -152,8 +153,9 @@
       <div class="flex flex-col gap-1 text-sm font-medium text-muted">
         <a href="#framework" class="mobile-link rounded-lg px-3 py-2 hover:bg-wash hover:text-hydro">Hazard Chain</a>
         <a href="#analytics" class="mobile-link rounded-lg px-3 py-2 hover:bg-wash hover:text-hydro">Analytics</a>
-        <a href="#case-studies" class="mobile-link rounded-lg px-3 py-2 hover:bg-wash hover:text-hydro">Case Studies</a>
+        <a href="#case-studies" class="mobile-link rounded-lg px-3 py-2 hover:bg-wash hover:text-hydro">Projects</a>
         <a href="#publications" class="mobile-link rounded-lg px-3 py-2 hover:bg-wash hover:text-hydro">Publications</a>
+        <a href="#conferences" class="mobile-link rounded-lg px-3 py-2 hover:bg-wash hover:text-hydro">Conferences</a>
         <a href="#experience" class="mobile-link rounded-lg px-3 py-2 hover:bg-wash hover:text-hydro">Experience</a>
         <a href="#contact" class="mobile-link mt-1 rounded-lg bg-hydro px-3 py-2 text-center text-white hover:bg-hydroDark">Contact</a>
         <div class="mt-2 flex items-center gap-2 border-t border-line px-3 pt-2">
@@ -191,14 +193,14 @@
               Cascading Hazards, Hydrology &amp; Hydroinformatics
             </h1>
             <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-              This interactive academic portfolio synthesizes the doctoral research, peer-reviewed publications, funded European and Spanish projects, and technical hydroinformatics toolkit of <strong>Pavan Kumar Yeditha</strong>. Completing a PhD at UPC (expected February 2027), his work focuses on rainfall-triggered cascading hazards, flood–landslide interactions, and scenario-based multi-hazard risk assessment.
+              Civil engineering and hydroinformatics researcher specialising in <strong>rainfall-triggered cascading hazards, flood–landslide interaction, and scenario-based risk assessment</strong>. Doctoral researcher at UPC (expected February 2027), developing regional-scale computational frameworks that integrate hydrological modelling, landslide processes, geospatial data, and uncertainty quantification.
             </p>
             <div class="no-print mt-6 flex flex-wrap gap-3">
               <a href="#publications" class="rounded-xl bg-hydro px-5 py-2.5 text-sm font-semibold text-white hover:bg-hydroDark transition-colors">
                 Explore Publications
               </a>
-              <a href="#framework" class="rounded-xl border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
-                Interactive Hazard Chain
+              <a href="#conferences" class="rounded-xl border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
+                Conferences (11)
               </a>
               <button id="print-cv-btn" type="button" class="rounded-xl border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
                 Print / Save CV
@@ -238,8 +240,8 @@
               <div class="mt-1 text-xs font-medium text-muted">Manuscripts Under Review</div>
             </div>
             <div class="rounded-2xl border border-line bg-surface p-4">
-              <div class="tabular-nums font-serif text-3xl font-semibold text-hydro">2</div>
-              <div class="mt-1 text-xs font-medium text-muted">Funded Research Projects</div>
+              <div class="tabular-nums font-serif text-3xl font-semibold text-hydro">11</div>
+              <div class="mt-1 text-xs font-medium text-muted">Conference Contributions</div>
             </div>
             <div class="rounded-2xl border border-line bg-surface p-4">
               <div class="tabular-nums font-serif text-3xl font-semibold text-hydro">Feb 2027</div>
@@ -296,13 +298,15 @@
           </div>
         </div>
 
-        <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">🌧️ Rainfall-triggered cascading hazard modelling</div>
-          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">⛰️ Flood–landslide interactions &amp; sediment processes</div>
-          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">🗺️ Scenario-based multi-hazard impact &amp; risk assessment</div>
-          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">🌊 Hydrological, hydraulic &amp; geospatial modelling</div>
-          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">📊 Sensitivity, uncertainty &amp; climate scenario analysis</div>
+          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">⛰️ Flood–landslide interaction &amp; impact assessment</div>
+          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">🌊 Hydrological, hydraulic &amp; sediment transport</div>
+          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">🚨 Flood hazard &amp; early-warning assessment</div>
+          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">🗺️ Scenario-based natural hazard &amp; risk assessment</div>
           <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">🛰️ Satellite precipitation &amp; climate data analysis</div>
+          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">🧭 Geospatial modelling &amp; remote-sensing integration</div>
+          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">📊 Sensitivity, uncertainty &amp; scenario analysis</div>
         </div>
       </div>
     </section>
@@ -405,7 +409,7 @@
             <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Applied Basins &amp; Consortiums</p>
             <h2 class="mt-1 font-serif text-3xl font-semibold text-ink sm:text-4xl">Case Studies &amp; Funded Projects</h2>
             <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
-              Use the switcher below to compare the three primary basin case studies from UPC and Deltares, followed by summaries of the PARATUS and LANDSCADE research grants.
+              Use the switcher below to compare the three primary basin case studies from UPC and Deltares, followed by detailed contributions and deliverables for the PARATUS and LANDSCADE grants.
             </p>
           </div>
           <div class="no-print flex flex-wrap gap-2" role="tablist" aria-label="Case study selector">
@@ -447,18 +451,23 @@
               <h3 class="font-serif text-xl font-semibold text-ink">PARATUS · EU Horizon Europe</h3>
               <span class="tabular-nums rounded bg-surface px-2.5 py-0.5 text-xs font-semibold text-hydro">Oct 2022 – Sep 2026</span>
             </div>
-            <p class="mt-2.5 text-sm leading-relaxed text-muted">
-              Contributed to integrated multi-hazard impact assessment, systemic risk analysis, and uncertainty quantification. Developed a scenario-based approach covering flood–landslide–sediment interactions, exposed elements, and future risk scenarios.
-            </p>
+            <p class="mt-1 text-xs font-medium text-muted">Grant Agreement No. 101073954</p>
+            <ul class="mt-3 list-disc space-y-1.5 pl-4 text-sm text-muted">
+              <li>Developed and applied the <strong>SIMHIA</strong> (Scenario-based Integrated Multi-Hazard Impact Assessment) framework for systemic multi-hazard risk.</li>
+              <li>Assessed hazard interactions, cascading effects, future climate/risk scenarios, and associated data/model uncertainties.</li>
+              <li>Contributed to deliverables: <strong>D1.4</strong> (hazard interactions), <strong>D2.1</strong> (systemic risk assessment), <strong>D2.3</strong> (scenario datasets), <strong>D2.4</strong> (future risk &amp; uncertainty), and <strong>D4.4</strong> (web-based Impact Chain data selection tool).</li>
+            </ul>
           </article>
           <article class="rounded-2xl border border-line bg-wash p-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="font-serif text-xl font-semibold text-ink">LANDSCADE · Spanish National Project (AEI)</h3>
               <span class="rounded bg-surface px-2.5 py-0.5 text-xs font-semibold text-hydro">Active</span>
             </div>
-            <p class="mt-2.5 text-sm leading-relaxed text-muted">
-              Contributed to rainfall-triggered cascading hazard research and rainfall–flood–landslide interactions, assessing coupled process dynamics and their implications for multi-hazard risk.
-            </p>
+            <p class="mt-1 text-xs font-medium text-muted">Grant No. PID2023-148596OA-I00 · Spanish Knowledge Generation Projects</p>
+            <ul class="mt-3 list-disc space-y-1.5 pl-4 text-sm text-muted">
+              <li>Contributed to research on cascading hazard processes, focusing on interactions between rainfall-induced hazards and their cascading effects.</li>
+              <li>Supported the assessment of cascading consequences and their implications for multi-hazard risk.</li>
+            </ul>
           </article>
         </div>
       </div>
@@ -496,13 +505,35 @@
       </div>
     </section>
 
-    <section id="experience" class="border-b border-line bg-altbg py-14 sm:py-16">
+    <section id="conferences" class="border-b border-line bg-altbg py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div class="max-w-3xl">
+            <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Scientific Communication</p>
+            <h2 class="mt-1 font-serif text-3xl font-semibold text-ink sm:text-4xl">Conference Contributions (11)</h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+              Selected oral and poster presentations at international assemblies including the <strong>EGU General Assembly</strong>, <strong>AGU Fall Meeting</strong>, <strong>Roorkee Water Conclave</strong>, and <strong>HYDRO International Conference</strong>.
+            </p>
+          </div>
+          <div class="no-print flex flex-wrap gap-2">
+            <button type="button" data-conf="all" class="conf-filter-btn rounded-lg border border-hydro bg-hydro px-3 py-1.5 text-xs font-semibold text-white transition-colors">All (11)</button>
+            <button type="button" data-conf="egu" class="conf-filter-btn rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">EGU (3)</button>
+            <button type="button" data-conf="agu" class="conf-filter-btn rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">AGU (2)</button>
+            <button type="button" data-conf="other" class="conf-filter-btn rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">Other (6)</button>
+          </div>
+        </div>
+
+        <ol id="conf-list" class="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2"></ol>
+      </div>
+    </section>
+
+    <section id="experience" class="border-b border-line bg-paper py-14 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
           <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Background &amp; Toolkit</p>
           <h2 class="mt-1 font-serif text-3xl font-semibold text-ink sm:text-4xl">Experience, Education &amp; Technical Expertise</h2>
           <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
-            A concise overview of research appointments spanning Spain, the Netherlands, and India, alongside formal degrees, scholarships, professional memberships, and computational stack.
+            A concise overview of research and civil engineering appointments spanning Spain, the Netherlands, and India, alongside formal degrees, scholarships, professional memberships, and computational stack.
           </p>
         </div>
 
@@ -561,6 +592,24 @@
                 <li>Hydrological time-series variability and connection to global climate indices, contributing to peer-reviewed publications.</li>
               </ul>
             </article>
+
+            <article class="rounded-xl border border-line bg-surface p-5">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[10px] font-bold text-white" style="background:#475569">NE</span>
+                  <div>
+                    <h4 class="font-serif text-lg font-semibold leading-snug text-ink">Graduate Trainee Engineer · Navayuga Engineering Co. Ltd.</h4>
+                    <div class="text-xs text-muted">India</div>
+                  </div>
+                </div>
+                <span class="tabular-nums text-xs font-semibold text-hydro">Jul 2018 – Nov 2018</span>
+              </div>
+              <ul class="mt-3 list-disc space-y-1.5 pl-4 text-sm text-muted">
+                <li>Supported site testing and construction activities involving grouting, drilling, and anchoring.</li>
+                <li>Assisted with supervision of drainage-network works, drainage galleries, and spillway-related construction activities.</li>
+                <li>Participated in soil testing and construction execution activities at dam site.</li>
+              </ul>
+            </article>
           </div>
 
           <div class="space-y-4 lg:col-span-5">
@@ -615,35 +664,39 @@
         <div class="mt-10">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h3 class="font-serif text-2xl font-semibold text-ink">Technical Expertise Matrix</h3>
-            <span class="text-xs text-muted">5 core competency domains</span>
+            <span class="text-xs text-muted">6 core competency domains</span>
           </div>
           <dl class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div class="rounded-xl border border-line bg-surface p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">Programming</dt>
-              <dd class="mt-1.5 text-sm text-ink">Python, MATLAB, R; scientific computing, numerical analysis, machine learning and deep learning.</dd>
+              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">Programming &amp; Computing</dt>
+              <dd class="mt-1.5 text-sm text-ink">Python, MATLAB, R; scientific data processing, numerical analysis, time-series analysis and machine learning.</dd>
             </div>
             <div class="rounded-xl border border-line bg-surface p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">Geospatial Analysis</dt>
-              <dd class="mt-1.5 text-sm text-ink">QGIS, ArcGIS, GDAL, Rasterio, GeoPandas, Shapely; raster processing, terrain analysis and spatial modelling.</dd>
+              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">Python Data Stack</dt>
+              <dd class="mt-1.5 text-sm text-ink">NumPy, Pandas, Rasterio, GDAL, GeoPandas, Shapely, Xarray, NetCDF4 and Matplotlib.</dd>
+            </div>
+            <div class="rounded-xl border border-line bg-surface p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">GIS &amp; Geospatial</dt>
+              <dd class="mt-1.5 text-sm text-ink">QGIS, ArcGIS; raster and vector processing, spatial analysis, terrain analysis, hydrological connectivity and geospatial modelling.</dd>
             </div>
             <div class="rounded-xl border border-line bg-surface p-4">
               <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">Hydrological &amp; Hydraulic</dt>
-              <dd class="mt-1.5 text-sm text-ink">HEC-HMS, HEC-RAS, RIBASIM and Delft3D FM; rainfall–runoff modelling, flood propagation and hydraulic simulation.</dd>
+              <dd class="mt-1.5 text-sm text-ink">HEC-HMS, HEC-RAS, RIBASIM, Delft3D FM and DHI modelling tools; rainfall–runoff modelling and flood propagation.</dd>
             </div>
             <div class="rounded-xl border border-line bg-surface p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">Scientific Data Analysis</dt>
-              <dd class="mt-1.5 text-sm text-ink">NumPy, Pandas, Xarray, NetCDF4 and Matplotlib; GPM IMERG, ERA5 and CHIRPS.</dd>
+              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">Precipitation &amp; Climate</dt>
+              <dd class="mt-1.5 text-sm text-ink">GPM IMERG, ERA5, CHIRPS, satellite precipitation products, climate datasets and extreme rainfall analysis.</dd>
             </div>
-            <div class="rounded-xl border border-line bg-surface p-4 sm:col-span-2 lg:col-span-2">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">Research Methods</dt>
-              <dd class="mt-1.5 text-sm text-ink">Multi-hazard impact assessment, sediment transport modelling, sensitivity analysis and uncertainty quantification.</dd>
+            <div class="rounded-xl border border-line bg-surface p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">Methods &amp; Engineering Software</dt>
+              <dd class="mt-1.5 text-sm text-ink">ML/DL, uncertainty &amp; sensitivity analysis, multi-hazard impact modelling; Microsoft Office, STAAD.Pro and Revit.</dd>
             </div>
           </dl>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="bg-paper py-14 sm:py-16">
+    <section id="contact" class="bg-altbg py-14 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Contact</p>
         <h2 class="mt-1 font-serif text-3xl font-semibold text-ink sm:text-4xl">Correspondence &amp; Academic Profiles</h2>
@@ -654,6 +707,13 @@
         <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
           <div class="rounded-2xl border border-line bg-surface p-6">
             <dl class="space-y-4 text-sm">
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Email</dt>
+                <dd class="mt-1 flex flex-wrap items-center gap-3">
+                  <a href="mailto:pavankumar5151@gmail.com" class="font-semibold text-hydro hover:underline">pavankumar5151@gmail.com</a>
+                  <button type="button" data-copy="pavankumar5151@gmail.com" class="copy-btn no-print rounded-md border border-line bg-paper px-2.5 py-1 text-xs font-medium text-ink hover:border-hydro hover:text-hydro">Copy</button>
+                </dd>
+              </div>
               <div>
                 <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Institutional Email (UPC)</dt>
                 <dd class="mt-1 flex flex-wrap items-center gap-3">
@@ -718,9 +778,7 @@
 
       document.querySelectorAll("[data-profile]").forEach((el) => {
         const key = el.getAttribute("data-profile");
-        if (profileLinks[key]) {
-          el.setAttribute("href", profileLinks[key]);
-        }
+        if (profileLinks[key]) el.setAttribute("href", profileLinks[key]);
       });
 
       const themes = {
@@ -771,7 +829,7 @@
           badge: "Stage 03 · Process Interactions",
           title: "Flood–Landslide & Sediment Coupling",
           desc: "Captures cascading pathways where rainfall-triggered landslides and sediment transport interact with riverine flood propagation and hydrodynamic routing in steep or island basins.",
-          tools: "Delft3D FM, HEC-RAS, RIBASIM, QGIS, ArcGIS, terrain & spatial connectivity analysis.",
+          tools: "Delft3D FM, HEC-RAS, RIBASIM, DHI modelling tools, QGIS, ArcGIS, hydrological connectivity.",
           links: "Tordera Basin Manuscript (Geoenvironmental Disasters, under review), Cauvery Basin (Deltares), LANDSCADE (AEI).",
           filterTopic: "cascading"
         },
@@ -780,7 +838,7 @@
           title: "Multi-Hazard Impact & Uncertainty",
           desc: "Evaluates potential impacts on exposed elements at risk across alternative hazard scenarios, quantifying sensitivity and uncertainty arising from input datasets, model configurations, and future climate states.",
           tools: "SIMHIA scenario-based framework, sensitivity analysis, uncertainty quantification, multi-hazard risk assessment.",
-          links: "Saint Vincent Island Manuscript (IJDRR, under review), PARATUS (EU Horizon Europe).",
+          links: "Saint Vincent Island Manuscript (IJDRR, under review), PARATUS (EU Horizon Europe, Grant 101073954).",
           filterTopic: "cascading"
         }
       };
@@ -791,14 +849,14 @@
           title: "Tordera Basin Cascading Hazards",
           summary: "Regional-scale modelling framework assessing rainfall-triggered cascading hazards by integrating flood and landslide processes and their coupled interactions across terrain and climate configurations.",
           hazards: "Extreme rainfall, rainfall-triggered landslides, flood interactions.",
-          output: "Geoenvironmental Disasters manuscript (2025, under review); coupled regional framework."
+          output: "Geoenvironmental Disasters manuscript (2025, under review); EGU General Assembly (2024)."
         },
         stvincent: {
           region: "Caribbean · UPC & PARATUS",
           title: "Saint Vincent Island Multi-Hazard (SIMHIA)",
           summary: "Scenario-based integrated multi-hazard impact assessment (SIMHIA) combining flood, landslide, and sediment-related processes to evaluate potential impacts on exposed elements at risk and associated uncertainties.",
           hazards: "Floods, landslides, sediment cascades, systemic multi-hazard risk.",
-          output: "International Journal of Disaster Risk Reduction manuscript (2026, under review)."
+          output: "IJDRR manuscript (2026, under review); PARATUS deliverables D1.4–D2.4 & D4.4; EGU (2025)."
         },
         cauvery: {
           region: "India · Deltares Research Internship",
@@ -849,10 +907,10 @@
           status: "published",
           topic: "hydroinformatics",
           doi: "",
-          title: "Investigation of satellite precipitation product-driven rainfall-runoff model using deep learning approaches in two catchments of India",
+          title: "Investigation of satellite precipitation product-driven rainfall-runoff model using deep learning approaches in two different catchments of India",
           authors: "Yeditha, P.K.; Rathinasamy, M.; Neelamsetty, S.S.; Bhattacharya, B.; Agarwal, A.",
           journal: "Journal of Hydroinformatics",
-          text: "Yeditha, P.K.; Rathinasamy, M.; Neelamsetty, S.S.; Bhattacharya, B.; Agarwal, A. (2022). Investigation of satellite precipitation product-driven rainfall-runoff model using deep learning approaches in two catchments of India. Journal of Hydroinformatics."
+          text: "Yeditha, P.K.; Rathinasamy, M.; Neelamsetty, S.S.; Bhattacharya, B.; Agarwal, A. (2022). Investigation of satellite precipitation product-driven rainfall-runoff model using deep learning approaches in two different catchments of India. Journal of Hydroinformatics."
         },
         {
           key: "yeditha2022jwcc",
@@ -860,10 +918,10 @@
           status: "published",
           topic: "climate",
           doi: "",
-          title: "Multi-scale investigation on streamflow temporal variability and its connection to global climate indices",
+          title: "Multi-scale investigation on streamflow temporal variability and its connection to global climate indices for unregulated rivers in India",
           authors: "Yeditha, P.K.; Pant, T.; Rathinasamy, M.; Agarwal, A.",
           journal: "Journal of Water and Climate Change",
-          text: "Yeditha, P.K.; Pant, T.; Rathinasamy, M.; Agarwal, A. (2022). Multi-scale investigation on streamflow temporal variability and its connection to global climate indices. Journal of Water and Climate Change."
+          text: "Yeditha, P.K.; Pant, T.; Rathinasamy, M.; Agarwal, A. (2022). Multi-scale investigation on streamflow temporal variability and its connection to global climate indices for unregulated rivers in India. Journal of Water and Climate Change."
         },
         {
           key: "kumar2021jhydrol",
@@ -882,10 +940,10 @@
           status: "published",
           topic: "hydroinformatics",
           doi: "10.1063/5.0005161",
-          title: "Forecasting extreme flood events using satellite precipitation products and wavelet-based machine learning",
+          title: "Forecasting of extreme flood events using different satellite precipitation products and wavelet-based machine learning methods",
           authors: "Yeditha, P.K.; Kasi, V.; Rathinasamy, M.; Agarwal, A.",
-          journal: "Chaos",
-          text: "Yeditha, P.K.; Kasi, V.; Rathinasamy, M.; Agarwal, A. (2020). Forecasting extreme flood events using satellite precipitation products and wavelet-based machine learning. Chaos, 30(6), 063115."
+          journal: "Chaos: An Interdisciplinary Journal of Nonlinear Science",
+          text: "Yeditha, P.K.; Kasi, V.; Rathinasamy, M.; Agarwal, A. (2020). Forecasting of extreme flood events using different satellite precipitation products and wavelet-based machine learning methods. Chaos: An Interdisciplinary Journal of Nonlinear Science, 30(6), 063115."
         },
         {
           key: "guntu2020chaos2",
@@ -895,9 +953,23 @@
           doi: "10.1063/1.5145055",
           title: "Wavelet entropy-based evaluation of intrinsic predictability of time series",
           authors: "Guntu, R.K.; Yeditha, P.K.; Rathinasamy, M.; Perc, M.; Marwan, N.; Kurths, J.; Agarwal, A.",
-          journal: "Chaos",
-          text: "Guntu, R.K.; Yeditha, P.K.; Rathinasamy, M.; Perc, M.; Marwan, N.; Kurths, J.; Agarwal, A. (2020). Wavelet entropy-based evaluation of intrinsic predictability of time series. Chaos, 30(3), 033117."
+          journal: "Chaos: An Interdisciplinary Journal of Nonlinear Science",
+          text: "Guntu, R.K.; Yeditha, P.K.; Rathinasamy, M.; Perc, M.; Marwan, N.; Kurths, J.; Agarwal, A. (2020). Wavelet entropy-based evaluation of intrinsic predictability of time series. Chaos: An Interdisciplinary Journal of Nonlinear Science, 30(3), 033117."
         }
+      ];
+
+      const conferences = [
+        { date: "Apr 2025", venue: "EGU General Assembly, Vienna, Austria", cat: "egu", title: "A rainfall-induced multi-hazard framework integrating flood, landslide, and their cascading effects: Application to Saint Vincent Island." },
+        { date: "Apr 2024", venue: "EGU General Assembly, Vienna, Austria", cat: "egu", title: "A multi-hazard framework integrating flood and landslide early warning systems: Application to the Tordera River basin (Catalonia, Spain)." },
+        { date: "Mar 2022", venue: "Roorkee Water Conclave, India", cat: "other", title: "Forecasting of extreme flood events using different satellite precipitation products and wavelet-based machine learning methods." },
+        { date: "Jan 2022", venue: "ETWREE, MVGR, India", cat: "other", title: "Application of deep learning for rainfall-runoff modelling in two river basins in India." },
+        { date: "Dec 2021", venue: "AGU Fall Meeting", cat: "agu", title: "Wavelet-based hybrid models for climatic downscaling of daily precipitation." },
+        { date: "Dec 2021", venue: "AGU Fall Meeting", cat: "agu", title: "Rainfall-runoff modelling for two Indian catchments with satellite rainfall products using machine-learning approaches." },
+        { date: "Apr 2021", venue: "EGU General Assembly (online)", cat: "egu", title: "Disentangling spatiotemporal characteristics of six different unregulated streamflow stations in India." },
+        { date: "Dec 2019", venue: "HYDRO International Conference, India", cat: "other", title: "Daily precipitation downscaling for Krishna River basin." },
+        { date: "Mar 2018", venue: "Parivrita 2018, India", cat: "other", title: "Urban flood modelling for a small catchment using SWMM." },
+        { date: "Dec 2017", venue: "HYDRO International Conference, India", cat: "other", title: "Time-series analysis of streamflow using wavelets." },
+        { date: "Mar 2017", venue: "Water Conclave, India", cat: "other", title: "Applications of wavelets and hybrid models in analysis of patterns in rainfall and streamflow." }
       ];
 
       const topicLabels = {
@@ -1078,6 +1150,39 @@
       });
 
       renderPublications();
+
+      function renderConferences(cat) {
+        const list = document.getElementById("conf-list");
+        list.innerHTML = "";
+        conferences.filter((c) => cat === "all" || c.cat === cat).forEach((c) => {
+          const li = document.createElement("li");
+          li.className = "rounded-xl border border-line bg-surface p-4";
+          li.innerHTML =
+            '<div class="flex flex-wrap items-center justify-between gap-2 text-xs">' +
+              '<span class="rounded bg-hydroSoft px-2 py-0.5 font-semibold text-hydro tabular-nums">' + c.date + '</span>' +
+              '<span class="font-medium text-muted">' + c.venue + '</span>' +
+            '</div>' +
+            '<p class="mt-2 text-sm leading-relaxed text-ink">' + c.title + '</p>';
+          list.appendChild(li);
+        });
+      }
+
+      document.querySelectorAll(".conf-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.getAttribute("data-conf");
+          document.querySelectorAll(".conf-filter-btn").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("border-hydro", active);
+            b.classList.toggle("bg-hydro", active);
+            b.classList.toggle("text-white", active);
+            b.classList.toggle("border-line", !active);
+            b.classList.toggle("bg-surface", !active);
+            b.classList.toggle("text-ink", !active);
+          });
+          renderConferences(cat);
+        });
+      });
+      renderConferences("all");
 
       function wrapLabel(label) {
         if (label.length <= 16) return label;
