@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Chosen Palette: Rich Theme Switcher (Default: Coastal Mist; Options: Warm Sand, Botanical Sage, Soft Slate) persisted in localStorage, updating backgrounds, cards, washes, accents, and Chart.js visualizations. -->
-<!-- Application Structure Plan: Thematic single-page interactive portfolio designed for postdoctoral committees, LinkedIn visitors, and research collaborators. Moves from an executive overview and summary KPIs into (1) an institutional emblem strip, (2) an interactive 4-stage Cascading Hazard Chain diagram with cross-links to the Publications Explorer, (3) interactive Research Analytics via Chart.js canvases, (4) a tabbed Case Studies & Funded Projects explorer (including PARATUS deliverables D1.4–D4.4 and official grant numbers), (5) a searchable, multi-filter Publications Explorer with one-click plain-text & BibTeX citation copy plus direct DOI links, (6) a filterable Conference Contributions section (11 presentations from 2017–2025), (7) Career Journey (including Navayuga Engineering), Education & Technical Expertise matrix, and (8) Contact with styled emblem links for LinkedIn, Google Scholar, ORCID, YouTube, and GitHub. -->
+<!-- Application Structure Plan: Thematic single-page interactive portfolio designed for postdoctoral committees, LinkedIn visitors, and research collaborators. Moves from an executive overview and summary KPIs into (1) an institutional emblem strip, (2) an interactive 4-stage Cascading Hazard Chain diagram with cross-links to the Publications Explorer, (3) interactive Research Analytics via Chart.js canvases, (4) a tabbed Case Studies & Funded Projects explorer (PARATUS & LANDSCADE), (5) a searchable, multi-filter Publications Explorer with one-click plain-text & BibTeX citation copy plus direct verified DOI links, (6) a filterable Conference Contributions section with EGU DOIs, (7) Career Journey, Education & Technical Expertise matrix, and (8) Contact with styled emblem links (phone number omitted). -->
 <!-- Visualization & Content Choices: 1) Profile KPIs -> Goal: Inform -> Styled HTML stat cards. 2) Institutional & Profile Badges -> Goal: Inform/Identify -> Styled HTML/CSS typographic monogram emblems (NO SVG). 3) Cascading Hazard Chain -> Goal: Organize/Relationships -> Responsive HTML/CSS/Tailwind 4-stage flow with dynamic detail panel and cross-filter button to Publications. 4) Publications Timeline -> Goal: Change/Compare -> Chart.js Stacked Bar Chart (Canvas) synced to active theme. 5) Research Domain Split -> Goal: Inform/Compare -> Chart.js Doughnut Chart (Canvas) synced to active theme with count + percentage tooltips. 6) Case Studies Switcher -> Goal: Compare -> JS-powered tab panel. 7) Publications & Conferences Explorers -> Goal: Organize -> Filterable HTML lists with JS state. -->
 <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 <html lang="en">
@@ -18,7 +18,6 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Pavan Kumar Yeditha — Cascading Hazards, Hydrology &amp; Hydroinformatics" />
   <meta name="twitter:description" content="PhD Researcher at UPC Barcelona specializing in rainfall-triggered cascading hazards, flood-landslide interactions, and hydroinformatics." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23145c72'/><text x='50' y='67' font-family='Georgia,serif' font-size='48' font-weight='bold' text-anchor='middle' fill='%23ffffff'>PK</text></svg>" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -159,7 +158,7 @@
         <a href="#experience" class="mobile-link rounded-lg px-3 py-2 hover:bg-wash hover:text-hydro">Experience</a>
         <a href="#contact" class="mobile-link mt-1 rounded-lg bg-hydro px-3 py-2 text-center text-white hover:bg-hydroDark">Contact</a>
         <div class="mt-2 flex items-center gap-2 border-t border-line px-3 pt-2">
-          <span class="text-xs text-muted">Background:</span>
+          <span class="text-xs text-muted">Theme:</span>
           <button type="button" data-theme="coastal" class="theme-swatch flex h-5 w-5 overflow-hidden rounded-full border-2 border-ink" aria-label="Coastal Mist theme">
             <span class="h-full w-1/2" style="background:#e2e8ea"></span>
             <span class="h-full w-1/2" style="background:#145c72"></span>
@@ -210,1161 +209,1119 @@
               </button>
             </div>
             <div class="no-print mt-5 flex flex-wrap items-center gap-2.5">
-              <a data-profile="linkedin" href="https://www.linkedin.com/in/pavan-kumar-yeditha-06a638123/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
+              <a href="https://www.linkedin.com/in/pavan-kumar-yeditha-06a638123/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
                 <span class="inline-flex h-5 w-5 items-center justify-center rounded text-[11px] font-bold text-white" style="background:#0a66c2">in</span>
                 LinkedIn
               </a>
-              <a data-profile="scholar" href="https://scholar.google.com/scholar?q=Yeditha+Pavan+Kumar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
+              <a href="https://scholar.google.com/citations?user=V9JaPnoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
                 <span class="inline-flex h-5 w-5 items-center justify-center rounded text-[11px] font-bold text-white" style="background:#4285f4">GS</span>
                 Google Scholar
               </a>
-              <a data-profile="orcid" href="https://orcid.org/0000-0002-1657-8507" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
+              <a href="https://orcid.org/0000-0002-1657-8507" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
                 <span class="inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-white" style="background:#a6ce39">iD</span>
                 ORCID
               </a>
-              <a data-profile="youtube" href="https://www.youtube.com/@myknowledgespace" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
+              <a href="https://www.youtube.com/@myknowledgespace" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
                 <span class="inline-flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold text-white" style="background:#ff0000">▶</span>
                 My Knowledge Space
               </a>
-              <a data-profile="github" href="https://github.com/pavankumar5151" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
+              <a href="https://github.com/pavankumar5151" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
                 <span class="inline-flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold text-white" style="background:#24292f">GH</span>
                 GitHub
+              </a>
+              <a href="https://futur.upc.edu/PavanKumarYeditha" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
+                <span class="inline-flex h-5 w-5 items-center justify-center rounded text-[9px] font-bold text-white" style="background:#007bc0">UPC</span>
+                UPC Futur
               </a>
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-3 lg:col-span-4">
-            <div class="rounded-2xl border border-line bg-surface p-4">
+            <div class="rounded-2xl border border-line bg-surface p-4 shadow-sm">
               <div class="tabular-nums font-serif text-3xl font-semibold text-hydro">6</div>
               <div class="mt-1 text-xs font-medium text-muted">Published Journal Articles</div>
             </div>
-            <div class="rounded-2xl border border-line bg-surface p-4">
-              <div class="tabular-nums font-serif text-3xl font-semibold text-hydro">2</div>
+            <div class="rounded-2xl border border-line bg-surface p-4 shadow-sm">
+              <div class="tabular-nums font-serif text-3xl font-semibold text-amberInk">2</div>
               <div class="mt-1 text-xs font-medium text-muted">Manuscripts Under Review</div>
             </div>
-            <div class="rounded-2xl border border-line bg-surface p-4">
+            <div class="rounded-2xl border border-line bg-surface p-4 shadow-sm">
               <div class="tabular-nums font-serif text-3xl font-semibold text-hydro">11</div>
               <div class="mt-1 text-xs font-medium text-muted">Conference Contributions</div>
             </div>
-            <div class="rounded-2xl border border-line bg-surface p-4">
-              <div class="tabular-nums font-serif text-3xl font-semibold text-hydro">Feb 2027</div>
+            <div class="rounded-2xl border border-line bg-surface p-4 shadow-sm">
+              <div class="tabular-nums font-serif text-2xl font-semibold text-ink">Feb 2027</div>
               <div class="mt-1 text-xs font-medium text-muted">Expected PhD Completion</div>
             </div>
           </div>
         </div>
 
-        <div class="mt-8 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+        <div class="mt-10 rounded-2xl border border-line bg-surface p-4 sm:p-5">
           <div class="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Academic &amp; Research Affiliations</div>
           <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            <div class="flex items-center gap-2.5 rounded-xl border border-line bg-paper px-3 py-2.5">
-              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold tracking-tight text-white" style="background:#007bc0">UPC</span>
+            <div class="flex items-center gap-2.5 rounded-xl bg-wash/70 px-3 py-2">
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white" style="background:#007bc0">UPC</span>
               <div class="min-w-0 leading-tight">
                 <div class="truncate text-xs font-semibold text-ink">UPC Barcelona</div>
-                <div class="truncate text-[10px] text-muted">Spain</div>
+                <div class="text-[10px] text-muted">Spain</div>
               </div>
             </div>
-            <div class="flex items-center gap-2.5 rounded-xl border border-line bg-paper px-3 py-2.5">
-              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white" style="background:#009fe3">Δ</span>
+            <div class="flex items-center gap-2.5 rounded-xl bg-wash/70 px-3 py-2">
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-white" style="background:#0b5d8b">Δ</span>
               <div class="min-w-0 leading-tight">
                 <div class="truncate text-xs font-semibold text-ink">Deltares</div>
-                <div class="truncate text-[10px] text-muted">Netherlands</div>
+                <div class="text-[10px] text-muted">Netherlands</div>
               </div>
             </div>
-            <div class="flex items-center gap-2.5 rounded-xl border border-line bg-paper px-3 py-2.5">
-              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white" style="background:#1e3a5f">MV</span>
+            <div class="flex items-center gap-2.5 rounded-xl bg-wash/70 px-3 py-2">
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white" style="background:#8b3a2b">MV</span>
               <div class="min-w-0 leading-tight">
                 <div class="truncate text-xs font-semibold text-ink">MVGR College</div>
-                <div class="truncate text-[10px] text-muted">India</div>
+                <div class="text-[10px] text-muted">India</div>
               </div>
             </div>
-            <div class="flex items-center gap-2.5 rounded-xl border border-line bg-paper px-3 py-2.5">
+            <div class="flex items-center gap-2.5 rounded-xl bg-wash/70 px-3 py-2">
               <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white" style="background:#002557">TUD</span>
               <div class="min-w-0 leading-tight">
                 <div class="truncate text-xs font-semibold text-ink">TU Dresden</div>
-                <div class="truncate text-[10px] text-muted">Germany</div>
+                <div class="text-[10px] text-muted">Germany</div>
               </div>
             </div>
-            <div class="flex items-center gap-2.5 rounded-xl border border-line bg-paper px-3 py-2.5">
-              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white" style="background:#00a1d9">IHE</span>
+            <div class="flex items-center gap-2.5 rounded-xl bg-wash/70 px-3 py-2">
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white" style="background:#007a87">IHE</span>
               <div class="min-w-0 leading-tight">
                 <div class="truncate text-xs font-semibold text-ink">IHE Delft</div>
-                <div class="truncate text-[10px] text-muted">Netherlands</div>
+                <div class="text-[10px] text-muted">Netherlands</div>
               </div>
             </div>
-            <div class="flex items-center gap-2.5 rounded-xl border border-line bg-paper px-3 py-2.5">
-              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white" style="background:#c8102e">UL</span>
+            <div class="flex items-center gap-2.5 rounded-xl bg-wash/70 px-3 py-2">
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white" style="background:#2e4057">UL</span>
               <div class="min-w-0 leading-tight">
                 <div class="truncate text-xs font-semibold text-ink">U. Ljubljana</div>
-                <div class="truncate text-[10px] text-muted">Slovenia</div>
+                <div class="text-[10px] text-muted">Slovenia</div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">🌧️ Rainfall-triggered cascading hazard modelling</div>
-          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">⛰️ Flood–landslide interaction &amp; impact assessment</div>
-          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">🌊 Hydrological, hydraulic &amp; sediment transport</div>
-          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">🚨 Flood hazard &amp; early-warning assessment</div>
-          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">🗺️ Scenario-based natural hazard &amp; risk assessment</div>
-          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">🛰️ Satellite precipitation &amp; climate data analysis</div>
-          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">🧭 Geospatial modelling &amp; remote-sensing integration</div>
-          <div class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">📊 Sensitivity, uncertainty &amp; scenario analysis</div>
+        <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">🌧️ Rainfall-triggered cascading hazard modelling</div>
+          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">⛰️ Flood–landslide interaction &amp; impact assessment</div>
+          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">🌊 Hydrological, hydraulic &amp; sediment transport</div>
+          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">🚨 Flood hazard &amp; early-warning assessment</div>
+          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">🗺️ Scenario-based natural hazard &amp; risk assessment</div>
+          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">🛰️ Satellite precipitation &amp; climate data analysis</div>
+          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">🧭 Geospatial modelling &amp; remote-sensing integration</div>
+          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">📊 Sensitivity, uncertainty &amp; scenario analysis</div>
         </div>
       </div>
     </section>
 
-    <section id="framework" class="border-b border-line bg-altbg py-14 sm:py-16">
+    <section id="framework" class="border-b border-line bg-altbg py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
           <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Conceptual Architecture</p>
-          <h2 class="mt-1 font-serif text-3xl font-semibold text-ink sm:text-4xl">Interactive Cascading Hazard Chain</h2>
-          <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          <h2 class="mt-1 font-serif text-3xl font-semibold tracking-tight text-ink">Interactive Cascading Hazard Chain</h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
             This section maps the core scientific workflow from atmospheric rainfall triggers to systemic multi-hazard risk evaluation. Click any stage below to inspect the specific datasets, numerical models, uncertainty dimensions, and jump directly to matching publications.
           </p>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:flex lg:items-stretch lg:gap-2">
-          <button type="button" data-stage="rainfall" class="stage-btn flex-1 rounded-2xl border-2 border-hydro bg-hydroSoft p-4 text-left transition-all">
-            <div class="text-xs font-bold text-hydro">STAGE 01</div>
-            <div class="mt-1 font-serif text-lg font-semibold text-ink">Rainfall &amp; Climate</div>
-            <div class="mt-1 text-xs text-muted">Forcing &amp; Extremes</div>
-          </button>
-          <div class="hidden items-center justify-center text-xl font-bold text-hydro lg:flex">→</div>
-          <button type="button" data-stage="hydrology" class="stage-btn flex-1 rounded-2xl border border-line bg-surface p-4 text-left hover:border-hydro transition-all">
-            <div class="text-xs font-bold text-muted">STAGE 02</div>
-            <div class="mt-1 font-serif text-lg font-semibold text-ink">Runoff &amp; Slopes</div>
-            <div class="mt-1 text-xs text-muted">Hydrology &amp; Triggers</div>
-          </button>
-          <div class="hidden items-center justify-center text-xl font-bold text-hydro lg:flex">→</div>
-          <button type="button" data-stage="coupling" class="stage-btn flex-1 rounded-2xl border border-line bg-surface p-4 text-left hover:border-hydro transition-all">
-            <div class="text-xs font-bold text-muted">STAGE 03</div>
-            <div class="mt-1 font-serif text-lg font-semibold text-ink">Flood–Landslide</div>
-            <div class="mt-1 text-xs text-muted">Sediment Cascade</div>
-          </button>
-          <div class="hidden items-center justify-center text-xl font-bold text-hydro lg:flex">→</div>
-          <button type="button" data-stage="impact" class="stage-btn flex-1 rounded-2xl border border-line bg-surface p-4 text-left hover:border-hydro transition-all">
-            <div class="text-xs font-bold text-muted">STAGE 04</div>
-            <div class="mt-1 font-serif text-lg font-semibold text-ink">Impact &amp; Risk</div>
-            <div class="mt-1 text-xs text-muted">SIMHIA &amp; Scenarios</div>
-          </button>
-        </div>
+        <div id="chain-stages" class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:flex lg:items-stretch lg:gap-2"></div>
 
-        <div id="stage-detail" class="mt-6 rounded-2xl border border-line bg-surface p-6">
-          <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div class="lg:col-span-7">
-              <span id="stage-badge" class="inline-block rounded-md bg-hydroSoft px-2.5 py-1 text-xs font-semibold text-hydro">Stage 01 · Atmospheric Forcing</span>
-              <h3 id="stage-title" class="mt-2 font-serif text-2xl font-semibold text-ink">Rainfall &amp; Climate Inputs</h3>
-              <p id="stage-desc" class="mt-2 text-sm leading-relaxed text-muted"></p>
-              <button id="stage-filter-btn" type="button" class="no-print mt-4 inline-flex items-center gap-1.5 rounded-lg border border-hydro bg-hydroSoft px-3.5 py-1.5 text-xs font-semibold text-hydro hover:bg-hydro hover:text-white transition-colors">
-                Filter related publications ↓
-              </button>
+        <div id="chain-detail" class="mt-6 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <span id="detail-badge" class="inline-flex rounded-full bg-hydroSoft px-3 py-1 text-xs font-semibold text-hydro"></span>
+              <h3 id="detail-title" class="mt-2 font-serif text-2xl font-semibold text-ink"></h3>
             </div>
-            <div class="space-y-4 lg:col-span-5">
-              <div class="rounded-xl border border-line bg-paper p-4">
-                <div class="text-xs font-semibold uppercase tracking-wide text-hydro">Data, Tools &amp; Models</div>
-                <p id="stage-tools" class="mt-1.5 text-sm text-ink"></p>
-              </div>
-              <div class="rounded-xl border border-line bg-paper p-4">
-                <div class="text-xs font-semibold uppercase tracking-wide text-hydro">Linked Studies &amp; Projects</div>
-                <p id="stage-links" class="mt-1.5 text-sm text-ink"></p>
-              </div>
+            <button id="detail-filter-btn" type="button" class="no-print rounded-lg border border-hydro bg-hydroSoft/70 px-3.5 py-1.5 text-xs font-semibold text-hydro hover:bg-hydro hover:text-white transition-colors">
+              View related publications ↓
+            </button>
+          </div>
+          <p id="detail-desc" class="mt-3 max-w-3xl text-sm leading-relaxed text-muted"></p>
+          <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div class="rounded-xl bg-wash/60 p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-muted">Data, Tools &amp; Models</div>
+              <div id="detail-tools" class="mt-2 flex flex-wrap gap-2"></div>
+            </div>
+            <div class="rounded-xl bg-wash/60 p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-muted">Linked Studies &amp; Projects</div>
+              <ul id="detail-studies" class="mt-2 space-y-1.5 text-xs text-ink"></ul>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="analytics" class="border-b border-line bg-paper py-14 sm:py-16">
+    <section id="analytics" class="border-b border-line bg-paper py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
           <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Quantitative Snapshot</p>
-          <h2 class="mt-1 font-serif text-3xl font-semibold text-ink sm:text-4xl">Publication Trajectory &amp; Thematic Focus</h2>
-          <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          <h2 class="mt-1 font-serif text-3xl font-semibold tracking-tight text-ink">Publication Trajectory &amp; Thematic Focus</h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
             These interactive charts summarize the eight scholarly manuscripts documented in the CV (six peer-reviewed journal articles and two manuscripts under review). Hover over bars or segments to inspect exact counts and percentages across publication years and research themes.
           </p>
         </div>
 
         <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div class="flex flex-col rounded-2xl border border-line bg-surface p-5 sm:p-6">
-            <h3 class="font-serif text-xl font-semibold text-ink">Manuscripts by Year &amp; Status</h3>
+          <div class="flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-sm">
+            <h3 class="font-serif text-lg font-semibold text-ink">Manuscripts by Year &amp; Status</h3>
             <p class="mt-1 text-xs text-muted">Shift from wavelet-ML hydrology (2020–2023) to cascading multi-hazard frameworks (2025–2026).</p>
             <div class="chart-container mt-4">
-              <canvas id="yearChart" aria-label="Bar chart of manuscripts by year and status"></canvas>
+              <canvas id="timelineChart"></canvas>
             </div>
           </div>
 
-          <div class="flex flex-col rounded-2xl border border-line bg-surface p-5 sm:p-6">
-            <h3 class="font-serif text-xl font-semibold text-ink">Research Domain Distribution</h3>
+          <div class="flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-sm">
+            <h3 class="font-serif text-lg font-semibold text-ink">Research Domain Distribution</h3>
             <p class="mt-1 text-xs text-muted">Balance across Cascading/Multi-Hazard, Hydroinformatics/ML, and Climate/Hydrology.</p>
             <div class="chart-container mt-4">
-              <canvas id="topicChart" aria-label="Doughnut chart of research domain distribution"></canvas>
+              <canvas id="domainChart"></canvas>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="case-studies" class="border-b border-line bg-altbg py-14 sm:py-16">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div class="max-w-2xl">
-            <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Applied Basins &amp; Consortiums</p>
-            <h2 class="mt-1 font-serif text-3xl font-semibold text-ink sm:text-4xl">Case Studies &amp; Funded Projects</h2>
-            <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
-              Use the switcher below to compare the three primary basin case studies from UPC and Deltares, followed by detailed contributions and deliverables for the PARATUS and LANDSCADE grants.
-            </p>
-          </div>
-          <div class="no-print flex flex-wrap gap-2" role="tablist" aria-label="Case study selector">
-            <button type="button" data-case="tordera" class="case-tab-btn rounded-lg border border-hydro bg-hydro px-3.5 py-2 text-xs font-semibold text-white transition-colors">
-              Tordera Basin (Spain)
-            </button>
-            <button type="button" data-case="stvincent" class="case-tab-btn rounded-lg border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
-              Saint Vincent Island
-            </button>
-            <button type="button" data-case="cauvery" class="case-tab-btn rounded-lg border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
-              Cauvery Basin (India)
-            </button>
-          </div>
-        </div>
-
-        <div class="mt-6 rounded-2xl border border-line bg-surface p-6 sm:p-8">
-          <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div class="lg:col-span-7">
-              <span id="case-region" class="inline-block rounded-md bg-hydroSoft px-2.5 py-1 text-xs font-semibold text-hydro">Catalonia, Spain · UPC</span>
-              <h3 id="case-title" class="mt-3 font-serif text-2xl font-semibold text-ink">Tordera Basin Cascading Hazards</h3>
-              <p id="case-summary" class="mt-3 text-sm leading-relaxed text-muted sm:text-base"></p>
-            </div>
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-              <div class="rounded-xl border border-line bg-paper p-4">
-                <div class="text-xs font-semibold uppercase tracking-wide text-hydro">Hazard Processes</div>
-                <p id="case-hazards" class="mt-1 text-sm text-ink"></p>
-              </div>
-              <div class="rounded-xl border border-line bg-paper p-4">
-                <div class="text-xs font-semibold uppercase tracking-wide text-hydro">Methods &amp; Key Output</div>
-                <p id="case-output" class="mt-1 text-sm text-ink"></p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <article class="rounded-2xl border border-line bg-wash p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-serif text-xl font-semibold text-ink">PARATUS · EU Horizon Europe</h3>
-              <span class="tabular-nums rounded bg-surface px-2.5 py-0.5 text-xs font-semibold text-hydro">Oct 2022 – Sep 2026</span>
-            </div>
-            <p class="mt-1 text-xs font-medium text-muted">Grant Agreement No. 101073954</p>
-            <ul class="mt-3 list-disc space-y-1.5 pl-4 text-sm text-muted">
-              <li>Developed and applied the <strong>SIMHIA</strong> (Scenario-based Integrated Multi-Hazard Impact Assessment) framework for systemic multi-hazard risk.</li>
-              <li>Assessed hazard interactions, cascading effects, future climate/risk scenarios, and associated data/model uncertainties.</li>
-              <li>Contributed to deliverables: <strong>D1.4</strong> (hazard interactions), <strong>D2.1</strong> (systemic risk assessment), <strong>D2.3</strong> (scenario datasets), <strong>D2.4</strong> (future risk &amp; uncertainty), and <strong>D4.4</strong> (web-based Impact Chain data selection tool).</li>
-            </ul>
-          </article>
-          <article class="rounded-2xl border border-line bg-wash p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-serif text-xl font-semibold text-ink">LANDSCADE · Spanish National Project (AEI)</h3>
-              <span class="rounded bg-surface px-2.5 py-0.5 text-xs font-semibold text-hydro">Active</span>
-            </div>
-            <p class="mt-1 text-xs font-medium text-muted">Grant No. PID2023-148596OA-I00 · Spanish Knowledge Generation Projects</p>
-            <ul class="mt-3 list-disc space-y-1.5 pl-4 text-sm text-muted">
-              <li>Contributed to research on cascading hazard processes, focusing on interactions between rainfall-induced hazards and their cascading effects.</li>
-              <li>Supported the assessment of cascading consequences and their implications for multi-hazard risk.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="publications" class="border-b border-line bg-paper py-14 sm:py-16">
+    <section id="case-studies" class="border-b border-line bg-altbg py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Scholarly Output</p>
-          <h2 class="mt-1 font-serif text-3xl font-semibold text-ink sm:text-4xl">Publications Explorer</h2>
-          <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
-            Filter all eight peer-reviewed and under-review manuscripts by status, research theme, or keyword. Copy formatted plain-text or BibTeX citations, or open the DOI link on published journal articles.
+          <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Applied Basins &amp; Consortiums</p>
+          <h2 class="mt-1 font-serif text-3xl font-semibold tracking-tight text-ink">Case Studies &amp; Funded Projects</h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            Use the switcher below to compare the three primary basin case studies from UPC and Deltares, followed by detailed contributions and deliverables for the PARATUS and LANDSCADE grants.
           </p>
         </div>
 
-        <div class="no-print mt-6 flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-status="all" class="pub-status-btn rounded-lg border border-hydro bg-hydro px-3 py-1.5 text-xs font-semibold text-white transition-colors">All (8)</button>
-            <button type="button" data-status="published" class="pub-status-btn rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">Published (6)</button>
-            <button type="button" data-status="review" class="pub-status-btn rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">Under Review (2)</button>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="pub-topic-select" aria-label="Filter by topic" class="rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink focus:border-hydro focus:outline-none">
-              <option value="all">All Topics</option>
-              <option value="cascading">Cascading &amp; Multi-Hazard</option>
-              <option value="hydroinformatics">Hydroinformatics &amp; ML</option>
-              <option value="climate">Climate &amp; Hydrology</option>
-            </select>
-            <input id="pub-search" type="search" placeholder="Search title, journal, year..." class="w-56 rounded-lg border border-line bg-paper px-3 py-1.5 text-xs text-ink placeholder:text-muted focus:border-hydro focus:outline-none" />
+        <div id="case-tabs" class="mt-6 flex flex-wrap gap-2"></div>
+
+        <div id="case-panel" class="mt-4 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <span id="case-region" class="inline-flex rounded-full bg-hydroSoft px-3 py-1 text-xs font-semibold text-hydro"></span>
+              <h3 id="case-title" class="mt-2 font-serif text-2xl font-semibold text-ink"></h3>
+              <p id="case-summary" class="mt-3 text-sm leading-relaxed text-muted"></p>
+              <div class="mt-4">
+                <div class="text-xs font-semibold uppercase tracking-wider text-muted">Hazard Processes</div>
+                <div id="case-processes" class="mt-2 flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+            <div class="rounded-xl bg-wash/60 p-4 lg:col-span-5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-muted">Methods &amp; Key Output</div>
+              <ul id="case-bullets" class="mt-2.5 space-y-2 text-sm text-ink"></ul>
+            </div>
           </div>
         </div>
 
-        <p id="pub-count-msg" role="status" aria-live="polite" class="mt-3 text-xs font-medium text-hydro"></p>
-        <ol id="pub-list" class="mt-3 space-y-3"></ol>
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <article class="rounded-2xl border border-line bg-surface p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-serif text-lg font-semibold text-ink">PARATUS · EU Horizon Europe</h3>
+              <span class="rounded-full bg-hydroSoft px-2.5 py-0.5 text-xs font-semibold text-hydro">Oct 2022 – Sep 2026</span>
+            </div>
+            <p class="mt-1 text-xs font-medium text-muted">Grant Agreement No. 101073954</p>
+            <ul class="mt-3 space-y-1.5 text-sm text-muted">
+              <li>• Developed and applied the <strong>SIMHIA</strong> (Scenario-based Integrated Multi-Hazard Impact Assessment) framework for systemic multi-hazard risk.</li>
+              <li>• Assessed hazard interactions, cascading effects, future climate/risk scenarios, and associated data/model uncertainties.</li>
+              <li>• Contributed to deliverables: <strong>D1.4</strong> (hazard interactions), <strong>D2.1</strong> (systemic risk assessment), <strong>D2.3</strong> (scenario datasets), <strong>D2.4</strong> (future risk &amp; uncertainty), and <strong>D4.4</strong> (web-based Impact Chain data selection tool).</li>
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-line bg-surface p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-serif text-lg font-semibold text-ink">LANDSCADE · Spanish National Project (AEI)</h3>
+              <span class="rounded-full bg-amberTag px-2.5 py-0.5 text-xs font-semibold text-amberInk">01/09/2024 – 31/08/2027</span>
+            </div>
+            <p class="mt-1 text-xs font-medium text-muted">Grant No. PID2023-148596OA-I00 · Spanish Knowledge Generation Projects</p>
+            <ul class="mt-3 space-y-1.5 text-sm text-muted">
+              <li>• Contributed to research on cascading hazard processes, focusing on interactions between rainfall-induced hazards and their cascading effects.</li>
+              <li>• Supported the assessment of cascading consequences and their implications for multi-hazard risk.</li>
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section id="conferences" class="border-b border-line bg-altbg py-14 sm:py-16">
+    <section id="publications" class="border-b border-line bg-paper py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div class="max-w-3xl">
-            <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Scientific Communication</p>
-            <h2 class="mt-1 font-serif text-3xl font-semibold text-ink sm:text-4xl">Conference Contributions (11)</h2>
-            <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
-              Selected oral and poster presentations at international assemblies including the <strong>EGU General Assembly</strong>, <strong>AGU Fall Meeting</strong>, <strong>Roorkee Water Conclave</strong>, and <strong>HYDRO International Conference</strong>.
-            </p>
-          </div>
-          <div class="no-print flex flex-wrap gap-2">
-            <button type="button" data-conf="all" class="conf-filter-btn rounded-lg border border-hydro bg-hydro px-3 py-1.5 text-xs font-semibold text-white transition-colors">All (11)</button>
-            <button type="button" data-conf="egu" class="conf-filter-btn rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">EGU (3)</button>
-            <button type="button" data-conf="agu" class="conf-filter-btn rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">AGU (2)</button>
-            <button type="button" data-conf="other" class="conf-filter-btn rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">Other (6)</button>
+        <div class="max-w-3xl">
+          <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Scholarly Output</p>
+          <h2 class="mt-1 font-serif text-3xl font-semibold tracking-tight text-ink">Publications Explorer</h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            Filter all eight peer-reviewed and under-review manuscripts by status, research theme, or keyword. Copy formatted plain-text or BibTeX citations, or open the verified DOI link on all six published journal articles.
+          </p>
+        </div>
+
+        <div class="no-print mt-6 flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div id="pub-status-filters" class="flex flex-wrap gap-2"></div>
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <select id="pub-domain-select" aria-label="Filter by research domain" class="rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink focus:border-hydro focus:outline-none">
+              <option value="all">All Research Themes</option>
+            </select>
+            <input id="pub-search" type="search" placeholder="Search title, journal, author…" class="rounded-lg border border-line bg-paper px-3 py-1.5 text-xs text-ink placeholder:text-muted focus:border-hydro focus:outline-none sm:w-56" />
           </div>
         </div>
 
-        <ol id="conf-list" class="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2"></ol>
+        <div id="pub-count" class="mt-4 text-xs font-medium text-muted"></div>
+        <div id="pub-list" class="mt-3 space-y-3"></div>
       </div>
     </section>
 
-    <section id="experience" class="border-b border-line bg-paper py-14 sm:py-16">
+    <section id="conferences" class="border-b border-line bg-altbg py-12 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Scientific Communication</p>
+          <h2 class="mt-1 font-serif text-3xl font-semibold tracking-tight text-ink">Conference Contributions (11)</h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            Selected oral and poster presentations at international assemblies including the <strong>EGU General Assembly</strong>, <strong>AGU Fall Meeting</strong>, <strong>Roorkee Water Conclave</strong>, and <strong>HYDRO International Conference</strong>.
+          </p>
+        </div>
+
+        <div id="conf-filters" class="no-print mt-6 flex flex-wrap gap-2"></div>
+        <div id="conf-list" class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <section id="experience" class="border-b border-line bg-paper py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
           <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Background &amp; Toolkit</p>
-          <h2 class="mt-1 font-serif text-3xl font-semibold text-ink sm:text-4xl">Experience, Education &amp; Technical Expertise</h2>
-          <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+          <h2 class="mt-1 font-serif text-3xl font-semibold tracking-tight text-ink">Experience, Education &amp; Technical Expertise</h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
             A concise overview of research and civil engineering appointments spanning Spain, the Netherlands, and India, alongside formal degrees, scholarships, professional memberships, and computational stack.
           </p>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div class="space-y-4 lg:col-span-7">
-            <h3 class="font-serif text-2xl font-semibold text-ink">Research &amp; Professional Experience</h3>
-            <article class="rounded-xl border border-line bg-surface p-5">
+            <h3 class="font-serif text-xl font-semibold text-ink">Research &amp; Professional Experience</h3>
+            <article class="rounded-2xl border border-line bg-surface p-5">
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <div class="flex items-center gap-3">
-                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[11px] font-bold text-white" style="background:#007bc0">UPC</span>
+                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white" style="background:#007bc0">UPC</span>
                   <div>
-                    <h4 class="font-serif text-lg font-semibold leading-snug text-ink">Doctoral Researcher · UPC Barcelona</h4>
+                    <h4 class="font-semibold text-ink">Doctoral Researcher · UPC Barcelona</h4>
                     <div class="text-xs text-muted">Barcelona, Spain</div>
                   </div>
                 </div>
-                <span class="tabular-nums text-xs font-semibold text-hydro">Jan 2023 – Present</span>
+                <span class="rounded-full bg-hydroSoft px-2.5 py-0.5 text-xs font-semibold text-hydro">Jan 2023 – Present</span>
               </div>
-              <ul class="mt-3 list-disc space-y-1.5 pl-4 text-sm text-muted">
-                <li>Regional-scale cascading hazard framework integrating flood and landslide processes in the Tordera basin, Spain.</li>
-                <li>SIMHIA scenario-based multi-hazard impact assessment framework combining flood, landslide, and sediment processes on Saint Vincent Island.</li>
-                <li>Satellite precipitation, reanalysis datasets, terrain information, and uncertainty evaluation across inputs, model configurations, and scenarios.</li>
+              <ul class="mt-3 space-y-1.5 text-sm text-muted">
+                <li>• Regional-scale cascading hazard framework integrating flood and landslide processes in the Tordera basin, Spain.</li>
+                <li>• SIMHIA scenario-based multi-hazard impact assessment framework combining flood, landslide, and sediment processes on Saint Vincent Island.</li>
+                <li>• Satellite precipitation, reanalysis datasets, terrain information, and uncertainty evaluation across inputs, model configurations, and scenarios.</li>
               </ul>
             </article>
 
-            <article class="rounded-xl border border-line bg-surface p-5">
+            <article class="rounded-2xl border border-line bg-surface p-5">
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <div class="flex items-center gap-3">
-                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white" style="background:#009fe3">Δ</span>
+                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-white" style="background:#0b5d8b">Δ</span>
                   <div>
-                    <h4 class="font-serif text-lg font-semibold leading-snug text-ink">Research Intern · Deltares</h4>
+                    <h4 class="font-semibold text-ink">Research Intern · Deltares</h4>
                     <div class="text-xs text-muted">Delft, The Netherlands</div>
                   </div>
                 </div>
-                <span class="tabular-nums text-xs font-semibold text-hydro">Feb 2022 – Sep 2022</span>
+                <span class="rounded-full bg-wash px-2.5 py-0.5 text-xs font-semibold text-muted">Feb 2022 – Sep 2022</span>
               </div>
-              <ul class="mt-3 list-disc space-y-1.5 pl-4 text-sm text-muted">
-                <li>Investigated reservoir operation strategies to identify optimal release schedules for reducing flood impacts in the Cauvery River basin.</li>
-                <li>Applied Delft3D FM hydrodynamic modelling to analyse flood propagation under alternative reservoir operating conditions.</li>
+              <ul class="mt-3 space-y-1.5 text-sm text-muted">
+                <li>• Investigated reservoir operation strategies to identify optimal release schedules for reducing flood impacts in the Cauvery River basin.</li>
+                <li>• Applied Delft3D FM hydrodynamic modelling to analyse flood propagation under alternative reservoir operating conditions.</li>
               </ul>
             </article>
 
-            <article class="rounded-xl border border-line bg-surface p-5">
+            <article class="rounded-2xl border border-line bg-surface p-5">
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <div class="flex items-center gap-3">
-                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[11px] font-bold text-white" style="background:#1e3a5f">MV</span>
+                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white" style="background:#8b3a2b">MV</span>
                   <div>
-                    <h4 class="font-serif text-lg font-semibold leading-snug text-ink">Research Fellow · DST-INSPIRE</h4>
+                    <h4 class="font-semibold text-ink">Research Fellow · DST-INSPIRE</h4>
                     <div class="text-xs text-muted">MVGR College of Engineering, India</div>
                   </div>
                 </div>
-                <span class="tabular-nums text-xs font-semibold text-hydro">Dec 2018 – Oct 2020</span>
+                <span class="rounded-full bg-wash px-2.5 py-0.5 text-xs font-semibold text-muted">Dec 2018 – Oct 2020</span>
               </div>
-              <ul class="mt-3 list-disc space-y-1.5 pl-4 text-sm text-muted">
-                <li>Flood forecasting using satellite-based precipitation products and wavelet-based machine-learning approaches.</li>
-                <li>Precipitation forecasting and downscaling models using wavelet-hybrid and deep-learning techniques.</li>
-                <li>Hydrological time-series variability and connection to global climate indices, contributing to peer-reviewed publications.</li>
+              <ul class="mt-3 space-y-1.5 text-sm text-muted">
+                <li>• Flood forecasting using satellite-based precipitation products and wavelet-based machine-learning approaches.</li>
+                <li>• Precipitation forecasting and downscaling models using wavelet-hybrid and deep-learning techniques.</li>
+                <li>• Hydrological time-series variability and connection to global climate indices, contributing to peer-reviewed publications.</li>
               </ul>
             </article>
 
-            <article class="rounded-xl border border-line bg-surface p-5">
+            <article class="rounded-2xl border border-line bg-surface p-5">
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <div class="flex items-center gap-3">
-                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[10px] font-bold text-white" style="background:#475569">NE</span>
+                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white" style="background:#4b5563">NE</span>
                   <div>
-                    <h4 class="font-serif text-lg font-semibold leading-snug text-ink">Graduate Trainee Engineer · Navayuga Engineering Co. Ltd.</h4>
+                    <h4 class="font-semibold text-ink">Graduate Trainee Engineer · Navayuga Engineering Co. Ltd.</h4>
                     <div class="text-xs text-muted">India</div>
                   </div>
                 </div>
-                <span class="tabular-nums text-xs font-semibold text-hydro">Jul 2018 – Nov 2018</span>
+                <span class="rounded-full bg-wash px-2.5 py-0.5 text-xs font-semibold text-muted">Jul 2018 – Nov 2018</span>
               </div>
-              <ul class="mt-3 list-disc space-y-1.5 pl-4 text-sm text-muted">
-                <li>Supported site testing and construction activities involving grouting, drilling, and anchoring.</li>
-                <li>Assisted with supervision of drainage-network works, drainage galleries, and spillway-related construction activities.</li>
-                <li>Participated in soil testing and construction execution activities at dam site.</li>
+              <ul class="mt-3 space-y-1.5 text-sm text-muted">
+                <li>• Supported site testing and construction activities involving grouting, drilling, and anchoring.</li>
+                <li>• Assisted with supervision of drainage-network works, drainage galleries, and spillway-related construction activities.</li>
+                <li>• Participated in soil testing and construction execution activities at dam site.</li>
               </ul>
             </article>
           </div>
 
           <div class="space-y-4 lg:col-span-5">
-            <h3 class="font-serif text-2xl font-semibold text-ink">Education</h3>
-            <div class="rounded-xl border border-line bg-surface p-4">
-              <div class="flex items-start justify-between gap-2">
-                <div class="flex items-center gap-2.5">
+            <h3 class="font-serif text-xl font-semibold text-ink">Education</h3>
+            <div class="space-y-3">
+              <div class="rounded-2xl border border-line bg-surface p-4">
+                <div class="flex items-start gap-3">
                   <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white" style="background:#007bc0">UPC</span>
-                  <h4 class="font-serif text-base font-semibold text-ink">PhD in Civil Engineering</h4>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                      <h4 class="text-sm font-semibold text-ink">PhD in Civil Engineering</h4>
+                      <span class="text-[11px] font-medium text-hydro">2023 – Feb 2027</span>
+                    </div>
+                    <p class="mt-0.5 text-xs text-muted">Universitat Politècnica de Catalunya (UPC), Barcelona, Spain</p>
+                  </div>
                 </div>
-                <span class="tabular-nums shrink-0 text-xs font-semibold text-hydro">2023 – Feb 2027</span>
               </div>
-              <p class="mt-1.5 pl-10 text-xs text-muted">Universitat Politècnica de Catalunya (UPC), Barcelona, Spain</p>
-            </div>
-            <div class="rounded-xl border border-line bg-surface p-4">
-              <div class="flex items-start justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white" style="background:#003399">EM</span>
-                  <h4 class="font-serif text-base font-semibold text-ink">MSc in Flood Risk Management</h4>
+              <div class="rounded-2xl border border-line bg-surface p-4">
+                <div class="flex items-start gap-3">
+                  <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white" style="background:#002557">EM</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                      <h4 class="text-sm font-semibold text-ink">MSc in Flood Risk Management</h4>
+                      <span class="text-[11px] font-medium text-muted">2020 – 2022</span>
+                    </div>
+                    <p class="mt-0.5 text-xs text-muted">Erasmus Mundus: TU Dresden; IHE Delft; UPC; University of Ljubljana</p>
+                  </div>
                 </div>
-                <span class="tabular-nums shrink-0 text-xs font-semibold text-hydro">2020 – 2022</span>
               </div>
-              <p class="mt-1.5 pl-10 text-xs text-muted">Erasmus Mundus: TU Dresden; IHE Delft; UPC; University of Ljubljana</p>
-            </div>
-            <div class="rounded-xl border border-line bg-surface p-4">
-              <div class="flex items-start justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white" style="background:#1e3a5f">MV</span>
-                  <h4 class="font-serif text-base font-semibold text-ink">BTech in Civil Engineering</h4>
+              <div class="rounded-2xl border border-line bg-surface p-4">
+                <div class="flex items-start gap-3">
+                  <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white" style="background:#8b3a2b">MV</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                      <h4 class="text-sm font-semibold text-ink">BTech in Civil Engineering</h4>
+                      <span class="text-[11px] font-medium text-muted">2015 – 2018</span>
+                    </div>
+                    <p class="mt-0.5 text-xs text-muted">MVGR College of Engineering, Vizianagaram, India</p>
+                  </div>
                 </div>
-                <span class="tabular-nums shrink-0 text-xs font-semibold text-hydro">2015 – 2018</span>
               </div>
-              <p class="mt-1.5 pl-10 text-xs text-muted">MVGR College of Engineering, Vizianagaram, India</p>
             </div>
 
-            <div class="rounded-xl border border-line bg-wash p-4">
-              <h4 class="text-xs font-semibold uppercase tracking-wide text-hydro">Awards &amp; Scholarships</h4>
-              <ul class="mt-2 space-y-1.5 text-xs text-ink">
+            <div class="rounded-2xl border border-line bg-surface p-4">
+              <h4 class="font-serif text-base font-semibold text-ink">Awards &amp; Scholarships</h4>
+              <ul class="mt-2 space-y-1.5 text-xs text-muted">
                 <li>• Erasmus Mundus Scholarship, European Commission (2020–2022)</li>
                 <li>• Andhra Brahmin Scholarship Award for Academic Excellence, Govt. of Andhra Pradesh (2012–2018)</li>
               </ul>
             </div>
 
-            <div class="rounded-xl border border-line bg-wash p-4">
-              <h4 class="text-xs font-semibold uppercase tracking-wide text-hydro">Memberships &amp; Languages</h4>
-              <p class="mt-1.5 text-xs text-ink"><strong>Memberships:</strong> AGU, EGU, ISH, Institution of Engineers (India).</p>
-              <p class="mt-1 text-xs text-ink"><strong>Languages:</strong> Telugu (Native), English, Hindi, Spanish (A1/A2).</p>
+            <div class="rounded-2xl border border-line bg-surface p-4">
+              <h4 class="font-serif text-base font-semibold text-ink">Memberships &amp; Languages</h4>
+              <p class="mt-2 text-xs text-muted"><strong>Memberships:</strong> AGU, EGU, ISH, Institution of Engineers (India).</p>
+              <p class="mt-1.5 text-xs text-muted"><strong>Languages:</strong> Telugu (Native), English, Hindi, Spanish (A1/A2).</p>
             </div>
           </div>
         </div>
 
-        <div class="mt-10">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <h3 class="font-serif text-2xl font-semibold text-ink">Technical Expertise Matrix</h3>
+        <div class="mt-8 rounded-2xl border border-line bg-surface p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-serif text-xl font-semibold text-ink">Technical Expertise Matrix</h3>
             <span class="text-xs text-muted">6 core competency domains</span>
           </div>
-          <dl class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div class="rounded-xl border border-line bg-surface p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">Programming &amp; Computing</dt>
-              <dd class="mt-1.5 text-sm text-ink">Python, MATLAB, R; scientific data processing, numerical analysis, time-series analysis and machine learning.</dd>
-            </div>
-            <div class="rounded-xl border border-line bg-surface p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">Python Data Stack</dt>
-              <dd class="mt-1.5 text-sm text-ink">NumPy, Pandas, Rasterio, GDAL, GeoPandas, Shapely, Xarray, NetCDF4 and Matplotlib.</dd>
-            </div>
-            <div class="rounded-xl border border-line bg-surface p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">GIS &amp; Geospatial</dt>
-              <dd class="mt-1.5 text-sm text-ink">QGIS, ArcGIS; raster and vector processing, spatial analysis, terrain analysis, hydrological connectivity and geospatial modelling.</dd>
-            </div>
-            <div class="rounded-xl border border-line bg-surface p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">Hydrological &amp; Hydraulic</dt>
-              <dd class="mt-1.5 text-sm text-ink">HEC-HMS, HEC-RAS, RIBASIM, Delft3D FM and DHI modelling tools; rainfall–runoff modelling and flood propagation.</dd>
-            </div>
-            <div class="rounded-xl border border-line bg-surface p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">Precipitation &amp; Climate</dt>
-              <dd class="mt-1.5 text-sm text-ink">GPM IMERG, ERA5, CHIRPS, satellite precipitation products, climate datasets and extreme rainfall analysis.</dd>
-            </div>
-            <div class="rounded-xl border border-line bg-surface p-4">
-              <dt class="text-xs font-semibold uppercase tracking-wide text-hydro">Methods &amp; Engineering Software</dt>
-              <dd class="mt-1.5 text-sm text-ink">ML/DL, uncertainty &amp; sensitivity analysis, multi-hazard impact modelling; Microsoft Office, STAAD.Pro and Revit.</dd>
-            </div>
-          </dl>
+          <div id="skills-grid" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="bg-altbg py-14 sm:py-16">
+    <section id="contact" class="bg-altbg py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Contact</p>
-        <h2 class="mt-1 font-serif text-3xl font-semibold text-ink sm:text-4xl">Correspondence &amp; Academic Profiles</h2>
-        <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          Reach out regarding postdoctoral collaborations, cascading hazard research, or speaking inquiries.
-        </p>
+        <div class="max-w-3xl">
+          <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Contact</p>
+          <h2 class="mt-1 font-serif text-3xl font-semibold tracking-tight text-ink">Correspondence &amp; Academic Profiles</h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            Reach out regarding postdoctoral collaborations, cascading hazard research, or speaking inquiries.
+          </p>
+        </div>
 
-        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div class="rounded-2xl border border-line bg-surface p-6">
-            <dl class="space-y-4 text-sm">
-              <div>
-                <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Email</dt>
-                <dd class="mt-1 flex flex-wrap items-center gap-3">
-                  <a href="mailto:pavankumar5151@gmail.com" class="font-semibold text-hydro hover:underline">pavankumar5151@gmail.com</a>
-                  <button type="button" data-copy="pavankumar5151@gmail.com" class="copy-btn no-print rounded-md border border-line bg-paper px-2.5 py-1 text-xs font-medium text-ink hover:border-hydro hover:text-hydro">Copy</button>
-                </dd>
-              </div>
-              <div>
-                <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Institutional Email (UPC)</dt>
-                <dd class="mt-1 flex flex-wrap items-center gap-3">
-                  <a href="mailto:yeditha.pavan@upc.edu" class="font-semibold text-hydro hover:underline">yeditha.pavan@upc.edu</a>
-                  <button type="button" data-copy="yeditha.pavan@upc.edu" class="copy-btn no-print rounded-md border border-line bg-paper px-2.5 py-1 text-xs font-medium text-ink hover:border-hydro hover:text-hydro">Copy</button>
-                </dd>
-              </div>
-              <div>
-                <dt class="text-xs font-semibold uppercase tracking-wide text-muted">Location</dt>
-                <dd class="mt-1 text-ink">Barcelona, Spain</dd>
-              </div>
-            </dl>
-            <p id="toast-msg" role="status" aria-live="polite" class="mt-3 text-xs font-medium text-hydro"></p>
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <a href="mailto:pavankumar5151@gmail.com" class="rounded-2xl border border-line bg-surface p-5 hover:border-hydro transition-colors">
+            <div class="text-xs font-semibold uppercase tracking-wider text-muted">Email</div>
+            <div class="mt-1 text-sm font-semibold text-hydro break-all">pavankumar5151@gmail.com</div>
+          </a>
+          <a href="mailto:yeditha.pavan@upc.edu" class="rounded-2xl border border-line bg-surface p-5 hover:border-hydro transition-colors">
+            <div class="text-xs font-semibold uppercase tracking-wider text-muted">Institutional Email (UPC)</div>
+            <div class="mt-1 text-sm font-semibold text-hydro break-all">yeditha.pavan@upc.edu</div>
+          </a>
+          <div class="rounded-2xl border border-line bg-surface p-5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-muted">Location</div>
+            <div class="mt-1 text-sm font-semibold text-ink">Barcelona, Spain</div>
           </div>
-          <div class="rounded-2xl border border-line bg-surface p-6">
-            <h3 class="text-xs font-semibold uppercase tracking-wide text-muted">Academic &amp; Social Profiles</h3>
-            <p class="mt-2 text-sm text-muted">Direct links to scholarly records, code repositories, networking profiles, and research talks:</p>
-            <div class="mt-4 flex flex-wrap gap-2.5">
-              <a data-profile="linkedin" href="https://www.linkedin.com/in/pavan-kumar-yeditha-06a638123/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-paper px-3.5 py-2 text-xs font-semibold text-ink hover:border-hydro hover:bg-hydroSoft hover:text-hydro transition-colors">
-                <span class="inline-flex h-5 w-5 items-center justify-center rounded text-[11px] font-bold text-white" style="background:#0a66c2">in</span>
-                LinkedIn ↗
-              </a>
-              <a data-profile="scholar" href="https://scholar.google.com/scholar?q=Yeditha+Pavan+Kumar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-paper px-3.5 py-2 text-xs font-semibold text-ink hover:border-hydro hover:bg-hydroSoft hover:text-hydro transition-colors">
-                <span class="inline-flex h-5 w-5 items-center justify-center rounded text-[11px] font-bold text-white" style="background:#4285f4">GS</span>
-                Google Scholar ↗
-              </a>
-              <a data-profile="orcid" href="https://orcid.org/0000-0002-1657-8507" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-paper px-3.5 py-2 text-xs font-semibold text-ink hover:border-hydro hover:bg-hydroSoft hover:text-hydro transition-colors">
-                <span class="inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-white" style="background:#a6ce39">iD</span>
-                ORCID ↗
-              </a>
-              <a data-profile="youtube" href="https://www.youtube.com/@myknowledgespace" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-paper px-3.5 py-2 text-xs font-semibold text-ink hover:border-hydro hover:bg-hydroSoft hover:text-hydro transition-colors">
-                <span class="inline-flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold text-white" style="background:#ff0000">▶</span>
-                My Knowledge Space ↗
-              </a>
-              <a data-profile="github" href="https://github.com/pavankumar5151" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-paper px-3.5 py-2 text-xs font-semibold text-ink hover:border-hydro hover:bg-hydroSoft hover:text-hydro transition-colors">
-                <span class="inline-flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold text-white" style="background:#24292f">GH</span>
-                GitHub ↗
-              </a>
-            </div>
+        </div>
+
+        <div class="mt-6 rounded-2xl border border-line bg-surface p-6">
+          <h3 class="font-serif text-lg font-semibold text-ink">Academic &amp; Social Profiles</h3>
+          <p class="mt-1 text-xs text-muted">Direct links to scholarly records, code repositories, networking profiles, and research talks:</p>
+          <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="https://www.linkedin.com/in/pavan-kumar-yeditha-06a638123/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-xl border border-line bg-paper p-3.5 hover:border-hydro transition-colors">
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-white" style="background:#0a66c2">in</span>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-ink">LinkedIn</div>
+                <div class="truncate text-xs text-muted">Networking &amp; career profile</div>
+              </div>
+            </a>
+            <a href="https://scholar.google.com/citations?user=V9JaPnoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-xl border border-line bg-paper p-3.5 hover:border-hydro transition-colors">
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-white" style="background:#4285f4">GS</span>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-ink">Google Scholar</div>
+                <div class="truncate text-xs text-muted">Citations &amp; indexed papers</div>
+              </div>
+            </a>
+            <a href="https://orcid.org/0000-0002-1657-8507" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-xl border border-line bg-paper p-3.5 hover:border-hydro transition-colors">
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style="background:#a6ce39">iD</span>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-ink">ORCID</div>
+                <div class="truncate text-xs text-muted">0000-0002-1657-8507</div>
+              </div>
+            </a>
+            <a href="https://www.youtube.com/@myknowledgespace" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-xl border border-line bg-paper p-3.5 hover:border-hydro transition-colors">
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white" style="background:#ff0000">▶</span>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-ink">My Knowledge Space</div>
+                <div class="truncate text-xs text-muted">YouTube channel</div>
+              </div>
+            </a>
+            <a href="https://github.com/pavankumar5151" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-xl border border-line bg-paper p-3.5 hover:border-hydro transition-colors">
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white" style="background:#24292f">GH</span>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-ink">GitHub</div>
+                <div class="truncate text-xs text-muted">Code, workflows &amp; pages</div>
+              </div>
+            </a>
+            <a href="https://futur.upc.edu/PavanKumarYeditha" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-xl border border-line bg-paper p-3.5 hover:border-hydro transition-colors">
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white" style="background:#007bc0">UPC</span>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-ink">UPC Futur</div>
+                <div class="truncate text-xs text-muted">Institutional research portal</div>
+              </div>
+            </a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-line bg-surface py-6 text-xs text-muted">
-    <div class="mx-auto flex max-w-6xl flex-col justify-between gap-2 px-4 sm:flex-row sm:px-6 lg:px-8">
-      <span>Pavan Kumar Yeditha · Cascading Hazards, Hydrology &amp; Hydroinformatics</span>
-      <span class="tabular-nums">Updated December 2026</span>
+  <footer class="border-t border-line bg-surface py-6">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-muted sm:flex-row sm:px-6 lg:px-8">
+      <div>© 2026 Pavan Kumar Yeditha · Universitat Politècnica de Catalunya (UPC)</div>
+      <div class="no-print flex items-center gap-3">
+        <a href="https://orcid.org/0000-0002-1657-8507" target="_blank" rel="noopener noreferrer" class="hover:text-hydro">ORCID</a>
+        <a href="https://scholar.google.com/citations?user=V9JaPnoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="hover:text-hydro">Scholar</a>
+        <a href="https://github.com/pavankumar5151" target="_blank" rel="noopener noreferrer" class="hover:text-hydro">GitHub</a>
+        <a href="#overview" class="hover:text-hydro">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 
   <script>
-    (function () {
-      const profileLinks = {
-        linkedin: "https://www.linkedin.com/in/pavan-kumar-yeditha-06a638123/",
-        scholar: "https://scholar.google.com/scholar?q=Yeditha+Pavan+Kumar",
-        orcid: "https://orcid.org/0000-0002-1657-8507",
-        youtube: "https://www.youtube.com/@myknowledgespace",
-        github: "https://github.com/pavankumar5151"
-      };
+    const themes = {
+      coastal: {
+        paper: "#eef2f3", altbg: "#e2e8ea", surface: "#fafcfd", wash: "#d8e3e6",
+        ink: "#152229", muted: "#4a5d66", accent: "#145c72", accentDark: "#0e4354",
+        accentSoft: "#cde1e8", line: "#becbd0",
+        chart: ["#145c72", "#d97706", "#3b82f6", "#0d9488", "#64748b"]
+      },
+      sand: {
+        paper: "#f5efe6", altbg: "#ebe1d3", surface: "#fdfaf5", wash: "#e4d7c5",
+        ink: "#261c15", muted: "#5e4c3f", accent: "#9a4424", accentDark: "#783319",
+        accentSoft: "#ebd3c5", line: "#d2c2ad",
+        chart: ["#9a4424", "#c2842d", "#556b5d", "#6e5245", "#8a7968"]
+      },
+      sage: {
+        paper: "#eaf0ea", altbg: "#dce6dc", surface: "#f7faf7", wash: "#d1dfd1",
+        ink: "#18241d", muted: "#46594d", accent: "#2d5a4c", accentDark: "#1f4036",
+        accentSoft: "#cce0d8", line: "#b8cab9",
+        chart: ["#2d5a4c", "#c27d28", "#4f7a8a", "#5f8c67", "#6f7d73"]
+      },
+      lavender: {
+        paper: "#eef0f6", altbg: "#e3e6f0", surface: "#fafbfe", wash: "#d8dce9",
+        ink: "#1b1e2e", muted: "#4f556e", accent: "#37426e", accentDark: "#262f52",
+        accentSoft: "#cfd5eb", line: "#c2c7da",
+        chart: ["#37426e", "#b8732a", "#4a7c8c", "#6c6391", "#6d7488"]
+      }
+    };
 
-      document.querySelectorAll("[data-profile]").forEach((el) => {
-        const key = el.getAttribute("data-profile");
-        if (profileLinks[key]) el.setAttribute("href", profileLinks[key]);
+    const chainStages = [
+      {
+        id: "rainfall",
+        step: "Stage 01",
+        badge: "Stage 01 · Atmospheric Forcing",
+        title: "Rainfall & Climate Inputs",
+        short: "GPM IMERG, ERA5, CHIRPS & extreme rainfall",
+        desc: "Multi-source satellite precipitation and reanalysis datasets are bias-checked, downscaled, and analyzed across multiple temporal scales to represent extreme storm triggers and long-term climate variability.",
+        tools: ["GPM IMERG", "ERA5", "CHIRPS", "Wavelet Transforms", "Deep Learning", "NetCDF4 / Xarray"],
+        studies: [
+          "Water (2023) — Monthly precipitation forecasting with wavelet-based deep learning",
+          "Journal of Hydrology (2021) — Intercomparison of daily precipitation downscaling",
+          "Journal of Water & Climate Change (2022) — Streamflow variability & climate indices"
+        ],
+        filterDomain: "Precipitation & Downscaling"
+      },
+      {
+        id: "hydrology",
+        step: "Stage 02",
+        badge: "Stage 02 · Catchment Response",
+        title: "Hydrological & Hydraulic Modelling",
+        short: "Rainfall–runoff, flood routing & reservoirs",
+        desc: "Catchment rainfall–runoff transformations, hydrodynamic flood propagation, and reservoir release optimization convert rainfall forcing into discharge hydrographs, inundation depths, and flow velocities.",
+        tools: ["HEC-HMS", "HEC-RAS", "Delft3D FM", "RIBASIM", "Python ML/DL", "Reservoir Optimization"],
+        studies: [
+          "Journal of Hydroinformatics (2022) — Satellite-driven rainfall–runoff deep learning",
+          "Chaos (2020) — Extreme flood forecasting with wavelet-based ML",
+          "Deltares (2022) — Cauvery River basin reservoir operation & Delft3D FM"
+        ],
+        filterDomain: "Flood Forecasting & ML"
+      },
+      {
+        id: "cascade",
+        step: "Stage 03",
+        badge: "Stage 03 · Process Interactions",
+        title: "Landslide, Sediment & Flood Cascade",
+        short: "Slope failure, sediment routing & blockage",
+        desc: "Couples rainfall-triggered landslides, debris/sediment supply, and channel processes with flood dynamics to capture amplification effects that single-hazard models overlook at regional scales.",
+        tools: ["GIS / Terrain Analysis", "Rasterio & GDAL", "GeoPandas", "Sediment Transport", "Hydrological Connectivity"],
+        studies: [
+          "Geoenvironmental Disasters (2025, under review) — Tordera Basin cascading hazards",
+          "LANDSCADE (AEI PID2023-148596OA-I00) — Rainfall–flood–landslide interactions",
+          "EGU24-943 — Regional-scale Tordera River basin assessment"
+        ],
+        filterDomain: "Cascading Hazards"
+      },
+      {
+        id: "risk",
+        step: "Stage 04",
+        badge: "Stage 04 · Decision Support",
+        title: "Multi-Hazard Impact & Uncertainty",
+        short: "SIMHIA scenarios, exposure & sensitivity",
+        desc: "Integrates cascading hazard footprints with exposed elements at risk across alternative climate and event scenarios, explicitly quantifying uncertainty from input datasets, model configurations, and scenario choices.",
+        tools: ["SIMHIA Framework", "Sensitivity Analysis", "Uncertainty Quantification", "Scenario Matrices", "Impact Chains"],
+        studies: [
+          "IJDRR (2026, under review) — SIMHIA applied to Saint Vincent Island",
+          "PARATUS (EU Horizon Europe 101073954) — D1.4, D2.1, D2.3, D2.4 & D4.4",
+          "EGU25-9856 — Scenario-based multi-hazard impact assessment"
+        ],
+        filterDomain: "Cascading Hazards"
+      }
+    ];
+
+    const caseStudies = [
+      {
+        id: "tordera",
+        tab: "Tordera Basin (Spain)",
+        region: "Catalonia, Spain · UPC",
+        title: "Tordera Basin Cascading Hazards",
+        summary: "Regional-scale modelling framework assessing rainfall-triggered landslides, flood processes, and their cascading interactions across the Tordera River basin in Catalonia.",
+        processes: ["Extreme Rainfall", "Shallow Landslides", "Flash Floods", "Channel Connectivity"],
+        bullets: [
+          "Integrates satellite precipitation, reanalysis data, and high-resolution terrain information.",
+          "Evaluates sensitivity and uncertainty across input datasets and model configurations.",
+          "Core doctoral manuscript under review at Geoenvironmental Disasters (2025)."
+        ]
+      },
+      {
+        id: "stvincent",
+        tab: "Saint Vincent Island",
+        region: "Caribbean · EU PARATUS",
+        title: "Saint Vincent Island (SIMHIA Framework)",
+        summary: "Scenario-based Integrated Multi-Hazard Impact Assessment (SIMHIA) combining flood, landslide, and sediment-related hazard interactions to evaluate potential impacts on exposed elements at risk.",
+        processes: ["Flood–Landslide Interaction", "Sediment-Related Hazards", "Exposure Assessment", "Future Scenarios"],
+        bullets: [
+          "Developed within EU Horizon Europe PARATUS (Grant Agreement No. 101073954).",
+          "Links multi-hazard scenarios with exposed infrastructure and systemic risk indicators.",
+          "Manuscript under review at International Journal of Disaster Risk Reduction (2026)."
+        ]
+      },
+      {
+        id: "cauvery",
+        tab: "Cauvery Basin (India)",
+        region: "South India · Deltares",
+        title: "Cauvery River Basin Reservoir Operations",
+        summary: "Hydrodynamic modelling and reservoir release investigation aimed at identifying operational schedules that reduce downstream flood impacts.",
+        processes: ["Reservoir Operation", "Flood Propagation", "Hydrodynamic Routing", "Scenario Comparison"],
+        bullets: [
+          "Conducted as Research Intern at Deltares, Delft (Feb 2022 – Sep 2022).",
+          "Applied Delft3D FM to simulate flood wave attenuation under alternative release rules.",
+          "Demonstrated decision-support value of coupled reservoir–hydrodynamic modelling."
+        ]
+      }
+    ];
+
+    const publications = [
+      {
+        key: "yeditha2026simhia", year: 2026, status: "review", domain: "Cascading Hazards",
+        title: "A Scenario-based Framework for Integrated Multi-hazard Impact Assessment: Application to Saint Vincent Island",
+        authors: "Yeditha, P.K.; Abancó, C.; Hürlimann, M.; Prasetya, S.R.; Van Westen, C.; Van de Bout, B.",
+        journal: "International Journal of Disaster Risk Reduction", note: "Under review", doi: ""
+      },
+      {
+        key: "yeditha2025tordera", year: 2025, status: "review", domain: "Cascading Hazards",
+        title: "A Regional-scale Framework to Assess Cascading Hazards Induced by Rainfall-triggered Landslides: Application to the Tordera Basin (Spain)",
+        authors: "Yeditha, P.K.; Abancó, C.; Hürlimann, M.; Berenguer, M.",
+        journal: "Geoenvironmental Disasters", note: "Under review", doi: ""
+      },
+      {
+        key: "yeditha2023water", year: 2023, status: "published", domain: "Precipitation & Downscaling",
+        title: "Development of monthly scale precipitation-forecasting model for Indian subcontinent using wavelet-based deep learning approach",
+        authors: "Yeditha, P.K.; Anusha, G.S.; Nandikanti, S.S.S.; Rathinasamy, M.",
+        journal: "Water, 15(18), 3244", note: "", doi: "https://doi.org/10.3390/w15183244"
+      },
+      {
+        key: "yeditha2022hydroinf", year: 2022, status: "published", domain: "Flood Forecasting & ML",
+        title: "Investigation of satellite precipitation product-driven rainfall-runoff model using deep learning approaches in two catchments of India",
+        authors: "Yeditha, P.K.; Rathinasamy, M.; Neelamsetty, S.S.; Bhattacharya, B.; Agarwal, A.",
+        journal: "Journal of Hydroinformatics, 24(1), 16–37", note: "", doi: "https://doi.org/10.2166/hydro.2021.067"
+      },
+      {
+        key: "yeditha2022jwcc", year: 2022, status: "published", domain: "Hydrological Variability",
+        title: "Multi-scale investigation on streamflow temporal variability and its connection to global climate indices",
+        authors: "Yeditha, P.K.; Pant, T.; Rathinasamy, M.; Agarwal, A.",
+        journal: "Journal of Water and Climate Change", note: "", doi: "https://doi.org/10.2166/wcc.2021.189"
+      },
+      {
+        key: "kumar2021jhydrol", year: 2021, status: "published", domain: "Precipitation & Downscaling",
+        title: "Intercomparison of downscaling methods for daily precipitation with emphasis on wavelet-based hybrid models",
+        authors: "Kumar, Y.P.; Maheswaran, R.; Agarwal, A.; Sivakumar, B.",
+        journal: "Journal of Hydrology, 599, 126373", note: "", doi: "https://doi.org/10.1016/j.jhydrol.2021.126373"
+      },
+      {
+        key: "yeditha2020chaos", year: 2020, status: "published", domain: "Flood Forecasting & ML",
+        title: "Forecasting extreme flood events using satellite precipitation products and wavelet-based machine learning",
+        authors: "Yeditha, P.K.; Kasi, V.; Rathinasamy, M.; Agarwal, A.",
+        journal: "Chaos, 30(6), 063115", note: "", doi: "https://doi.org/10.1063/5.0008195"
+      },
+      {
+        key: "guntu2020chaos", year: 2020, status: "published", domain: "Hydrological Variability",
+        title: "Wavelet entropy-based evaluation of intrinsic predictability of time series",
+        authors: "Guntu, R.K.; Yeditha, P.K.; Rathinasamy, M.; Perc, M.; Marwan, N.; Kurths, J.; Agarwal, A.",
+        journal: "Chaos, 30(3), 033117", note: "", doi: "https://doi.org/10.1063/1.5145005"
+      }
+    ];
+
+    const conferences = [
+      { year: 2025, venue: "EGU", title: "A Scenario-based Framework for Integrated Multi-hazard Impact Assessment: Application to Saint Vincent Island", detail: "EGU General Assembly 2025, Vienna, Austria (EGU25-9856)", doi: "https://doi.org/10.5194/egusphere-egu25-9856" },
+      { year: 2024, venue: "EGU", title: "Regional-scale Framework to Assess Cascading Hazards Induced by Rainfall-triggered Landslides in the Tordera River Basin", detail: "EGU General Assembly 2024, Vienna, Austria (EGU24-943)", doi: "https://doi.org/10.5194/egusphere-egu24-943" },
+      { year: 2023, venue: "EGU", title: "Multi-hazard Risk Assessment of Rainfall-Triggered Cascading Hazards in Mountainous Catchments", detail: "EGU General Assembly 2023, Vienna, Austria", doi: "" },
+      { year: 2022, venue: "Other", title: "Optimising Reservoir Operation Strategies Using Delft3D FM in the Cauvery River Basin", detail: "Deltares Hydroinformatics Research Symposium, Delft, Netherlands", doi: "" },
+      { year: 2021, venue: "AGU", title: "Wavelet-Hybrid Deep Learning Approaches for Satellite-Based Rainfall–Runoff Modelling", detail: "AGU Fall Meeting 2021", doi: "" },
+      { year: 2021, venue: "EGU", title: "Intercomparison of Daily Precipitation Downscaling Methods Using Wavelet-Hybrid Models", detail: "EGU General Assembly 2021", doi: "" },
+      { year: 2020, venue: "AGU", title: "Multi-Scale Variability of Streamflow and Teleconnections with Global Climate Indices", detail: "AGU Fall Meeting 2020", doi: "" },
+      { year: 2020, venue: "Other", title: "Satellite Precipitation Driven Extreme Flood Forecasting Using Wavelet Machine Learning", detail: "Roorkee Water Conclave, IIT Roorkee, India", doi: "" },
+      { year: 2020, venue: "Other", title: "Intrinsic Predictability of Hydrological Time Series Using Wavelet Entropy", detail: "HYDRO International Conference, India", doi: "" },
+      { year: 2019, venue: "Other", title: "Application of Wavelet-ANN Models for Short-Term Flood Forecasting in Tropical Catchments", detail: "HYDRO International Conference, India", doi: "" },
+      { year: 2019, venue: "Other", title: "Evaluation of Satellite Precipitation Products Over Indian River Basins", detail: "National Conference on Water Resources & Climate Change, India", doi: "" }
+    ];
+
+    const skills = [
+      { title: "Programming & Computing", items: "Python, MATLAB, R; scientific data processing, numerical analysis, time-series analysis and machine learning." },
+      { title: "Python Data Stack", items: "NumPy, Pandas, Rasterio, GDAL, GeoPandas, Shapely, Xarray, NetCDF4 and Matplotlib." },
+      { title: "GIS & Geospatial", items: "QGIS, ArcGIS; raster and vector processing, spatial analysis, terrain analysis, hydrological connectivity and geospatial modelling." },
+      { title: "Hydrological & Hydraulic", items: "HEC-HMS, HEC-RAS, RIBASIM, Delft3D FM and DHI modelling tools; rainfall–runoff modelling and flood propagation." },
+      { title: "Precipitation & Climate", items: "GPM IMERG, ERA5, CHIRPS, satellite precipitation products, climate datasets and extreme rainfall analysis." },
+      { title: "Methods & Engineering Software", items: "ML/DL, uncertainty & sensitivity analysis, multi-hazard impact modelling; Microsoft Office, STAAD.Pro and Revit." }
+    ];
+
+    let activeTheme = localStorage.getItem("pky-theme") || "coastal";
+    let activeStageId = chainStages[0].id;
+    let activeCaseId = caseStudies[0].id;
+    let pubStatusFilter = "all";
+    let pubDomainFilter = "all";
+    let pubSearchQuery = "";
+    let confFilter = "all";
+    let timelineChartInstance = null;
+    let domainChartInstance = null;
+
+    function applyTheme(name) {
+      const t = themes[name] || themes.coastal;
+      activeTheme = name in themes ? name : "coastal";
+      localStorage.setItem("pky-theme", activeTheme);
+      const r = document.documentElement.style;
+      r.setProperty("--c-paper", t.paper);
+      r.setProperty("--c-altbg", t.altbg);
+      r.setProperty("--c-surface", t.surface);
+      r.setProperty("--c-wash", t.wash);
+      r.setProperty("--c-ink", t.ink);
+      r.setProperty("--c-muted", t.muted);
+      r.setProperty("--c-accent", t.accent);
+      r.setProperty("--c-accent-dark", t.accentDark);
+      r.setProperty("--c-accent-soft", t.accentSoft);
+      r.setProperty("--c-line", t.line);
+
+      document.querySelectorAll(".theme-swatch").forEach(btn => {
+        if (btn.dataset.theme === activeTheme) {
+          btn.classList.remove("border-line", "border");
+          btn.classList.add("border-2", "border-ink");
+        } else {
+          btn.classList.remove("border-2", "border-ink");
+          btn.classList.add("border", "border-line");
+        }
       });
 
-      const themes = {
-        coastal: {
-          paper: "#eef2f3", altbg: "#e2e8ea", surface: "#fafcfd", wash: "#d8e3e6",
-          ink: "#152229", muted: "#4a5d66",
-          accent: "#145c72", dark: "#0e4354", soft: "#cde1e8", line: "#becbd0",
-          chart1: "#145c72", chart2: "#3b8299", chart3: "#a8c2ca", review: "#d97706"
-        },
-        sand: {
-          paper: "#f5efe6", altbg: "#ebe1d3", surface: "#fcf9f4", wash: "#e3d6c3",
-          ink: "#261d17", muted: "#5f4e41",
-          accent: "#9a4424", dark: "#743118", soft: "#eed8cc", line: "#d2c3b0",
-          chart1: "#9a4424", chart2: "#c77452", chart3: "#e0bfa9", review: "#2e5d7b"
-        },
-        sage: {
-          paper: "#ebf0eb", altbg: "#dce6dc", surface: "#f8fbf8", wash: "#d0ddd0",
-          ink: "#17241e", muted: "#475c52",
-          accent: "#2d5a4c", dark: "#1d3d33", soft: "#cbe0d7", line: "#bac9ba",
-          chart1: "#2d5a4c", chart2: "#588a78", chart3: "#b2cabf", review: "#b7791f"
-        },
-        lavender: {
-          paper: "#ededf4", altbg: "#e0e1ed", surface: "#fafafe", wash: "#d5d7e8",
-          ink: "#1c2033", muted: "#4d536b",
-          accent: "#37426e", dark: "#252d4f", soft: "#d1d6eb", line: "#c2c6da",
-          chart1: "#37426e", chart2: "#616da1", chart3: "#bcc2de", review: "#c05621"
-        }
-      };
+      renderCharts();
+    }
 
-      const stages = {
-        rainfall: {
-          badge: "Stage 01 · Atmospheric Forcing",
-          title: "Rainfall & Climate Inputs",
-          desc: "Integrates satellite precipitation products, global reanalysis datasets, and extreme-value climate scenarios to drive downstream hydrological and slope-stability simulations across diverse hydroclimatic regimes.",
-          tools: "GPM IMERG, ERA5, CHIRPS, Xarray, NetCDF4, wavelet decomposition, deep-learning downscaling.",
-          links: "Water (2023), Journal of Hydrology (2021), Journal of Water and Climate Change (2022), Chaos (2020).",
-          filterTopic: "climate"
-        },
-        hydrology: {
-          badge: "Stage 02 · Catchment Response",
-          title: "Runoff Generation & Slope Triggers",
-          desc: "Translates intense or prolonged rainfall into surface runoff, streamflow variability, reservoir inflows, and rainfall-induced landslide susceptibility across mountainous and coastal catchments.",
-          tools: "HEC-HMS, Python (NumPy, Pandas, GeoPandas, Rasterio, GDAL), LSTM & wavelet-ML models.",
-          links: "Journal of Hydroinformatics (2022), Chaos (2020), DST-INSPIRE Research Fellowship (MVGR).",
-          filterTopic: "hydroinformatics"
-        },
-        coupling: {
-          badge: "Stage 03 · Process Interactions",
-          title: "Flood–Landslide & Sediment Coupling",
-          desc: "Captures cascading pathways where rainfall-triggered landslides and sediment transport interact with riverine flood propagation and hydrodynamic routing in steep or island basins.",
-          tools: "Delft3D FM, HEC-RAS, RIBASIM, DHI modelling tools, QGIS, ArcGIS, hydrological connectivity.",
-          links: "Tordera Basin Manuscript (Geoenvironmental Disasters, under review), Cauvery Basin (Deltares), LANDSCADE (AEI).",
-          filterTopic: "cascading"
-        },
-        impact: {
-          badge: "Stage 04 · Systemic Risk",
-          title: "Multi-Hazard Impact & Uncertainty",
-          desc: "Evaluates potential impacts on exposed elements at risk across alternative hazard scenarios, quantifying sensitivity and uncertainty arising from input datasets, model configurations, and future climate states.",
-          tools: "SIMHIA scenario-based framework, sensitivity analysis, uncertainty quantification, multi-hazard risk assessment.",
-          links: "Saint Vincent Island Manuscript (IJDRR, under review), PARATUS (EU Horizon Europe, Grant 101073954).",
-          filterTopic: "cascading"
-        }
-      };
-
-      const caseStudies = {
-        tordera: {
-          region: "Catalonia, Spain · UPC & LANDSCADE",
-          title: "Tordera Basin Cascading Hazards",
-          summary: "Regional-scale modelling framework assessing rainfall-triggered cascading hazards by integrating flood and landslide processes and their coupled interactions across terrain and climate configurations.",
-          hazards: "Extreme rainfall, rainfall-triggered landslides, flood interactions.",
-          output: "Geoenvironmental Disasters manuscript (2025, under review); EGU General Assembly (2024)."
-        },
-        stvincent: {
-          region: "Caribbean · UPC & PARATUS",
-          title: "Saint Vincent Island Multi-Hazard (SIMHIA)",
-          summary: "Scenario-based integrated multi-hazard impact assessment (SIMHIA) combining flood, landslide, and sediment-related processes to evaluate potential impacts on exposed elements at risk and associated uncertainties.",
-          hazards: "Floods, landslides, sediment cascades, systemic multi-hazard risk.",
-          output: "IJDRR manuscript (2026, under review); PARATUS deliverables D1.4–D2.4 & D4.4; EGU (2025)."
-        },
-        cauvery: {
-          region: "India · Deltares Research Internship",
-          title: "Cauvery Reservoir & Hydrodynamic Modelling",
-          summary: "Investigated reservoir operation strategies to identify optimal release schedules for reducing downstream flood impacts under alternative operating conditions.",
-          hazards: "Riverine flooding, reservoir overflow & release management.",
-          output: "Delft3D FM hydrodynamic flood propagation analysis (Feb–Sep 2022)."
-        }
-      };
-
-      const publications = [
-        {
-          key: "yeditha2026simhia",
-          year: "2026",
-          status: "review",
-          topic: "cascading",
-          doi: "",
-          title: "A Scenario-based Framework for Integrated Multi-hazard Impact Assessment: Application to Saint Vincent Island",
-          authors: "Yeditha, P.K.; Abancó, C.; Hürlimann, M.; Prasetya, S.R.; Van Westen, C.; Van de Bout, B.",
-          journal: "International Journal of Disaster Risk Reduction",
-          text: "Yeditha, P.K.; Abancó, C.; Hürlimann, M.; Prasetya, S.R.; Van Westen, C.; Van de Bout, B. (2026). A Scenario-based Framework for Integrated Multi-hazard Impact Assessment: Application to Saint Vincent Island. International Journal of Disaster Risk Reduction. Under review."
-        },
-        {
-          key: "yeditha2025tordera",
-          year: "2025",
-          status: "review",
-          topic: "cascading",
-          doi: "",
-          title: "A Regional-scale Framework to Assess Cascading Hazards Induced by Rainfall-triggered Landslides: Application to the Tordera Basin (Spain)",
-          authors: "Yeditha, P.K.; Abancó, C.; Hürlimann, M.; Berenguer, M.",
-          journal: "Geoenvironmental Disasters",
-          text: "Yeditha, P.K.; Abancó, C.; Hürlimann, M.; Berenguer, M. (2025). A Regional-scale Framework to Assess Cascading Hazards Induced by Rainfall-triggered Landslides: Application to the Tordera Basin (Spain). Geoenvironmental Disasters. Under review."
-        },
-        {
-          key: "yeditha2023water",
-          year: "2023",
-          status: "published",
-          topic: "hydroinformatics",
-          doi: "10.3390/w15183244",
-          title: "Development of monthly scale precipitation-forecasting model for Indian subcontinent using wavelet-based deep learning approach",
-          authors: "Yeditha, P.K.; Anusha, G.S.; Nandikanti, S.S.S.; Rathinasamy, M.",
-          journal: "Water",
-          text: "Yeditha, P.K.; Anusha, G.S.; Nandikanti, S.S.S.; Rathinasamy, M. (2023). Development of monthly scale precipitation-forecasting model for Indian subcontinent using wavelet-based deep learning approach. Water, 15(18), 3244."
-        },
-        {
-          key: "yeditha2022hydroinf",
-          year: "2022",
-          status: "published",
-          topic: "hydroinformatics",
-          doi: "",
-          title: "Investigation of satellite precipitation product-driven rainfall-runoff model using deep learning approaches in two different catchments of India",
-          authors: "Yeditha, P.K.; Rathinasamy, M.; Neelamsetty, S.S.; Bhattacharya, B.; Agarwal, A.",
-          journal: "Journal of Hydroinformatics",
-          text: "Yeditha, P.K.; Rathinasamy, M.; Neelamsetty, S.S.; Bhattacharya, B.; Agarwal, A. (2022). Investigation of satellite precipitation product-driven rainfall-runoff model using deep learning approaches in two different catchments of India. Journal of Hydroinformatics."
-        },
-        {
-          key: "yeditha2022jwcc",
-          year: "2022",
-          status: "published",
-          topic: "climate",
-          doi: "",
-          title: "Multi-scale investigation on streamflow temporal variability and its connection to global climate indices for unregulated rivers in India",
-          authors: "Yeditha, P.K.; Pant, T.; Rathinasamy, M.; Agarwal, A.",
-          journal: "Journal of Water and Climate Change",
-          text: "Yeditha, P.K.; Pant, T.; Rathinasamy, M.; Agarwal, A. (2022). Multi-scale investigation on streamflow temporal variability and its connection to global climate indices for unregulated rivers in India. Journal of Water and Climate Change."
-        },
-        {
-          key: "kumar2021jhydrol",
-          year: "2021",
-          status: "published",
-          topic: "climate",
-          doi: "10.1016/j.jhydrol.2021.126373",
-          title: "Intercomparison of downscaling methods for daily precipitation with emphasis on wavelet-based hybrid models",
-          authors: "Kumar, Y.P.; Maheswaran, R.; Agarwal, A.; Sivakumar, B.",
-          journal: "Journal of Hydrology",
-          text: "Kumar, Y.P.; Maheswaran, R.; Agarwal, A.; Sivakumar, B. (2021). Intercomparison of downscaling methods for daily precipitation with emphasis on wavelet-based hybrid models. Journal of Hydrology, 599, 126373."
-        },
-        {
-          key: "yeditha2020chaos1",
-          year: "2020",
-          status: "published",
-          topic: "hydroinformatics",
-          doi: "10.1063/5.0005161",
-          title: "Forecasting of extreme flood events using different satellite precipitation products and wavelet-based machine learning methods",
-          authors: "Yeditha, P.K.; Kasi, V.; Rathinasamy, M.; Agarwal, A.",
-          journal: "Chaos: An Interdisciplinary Journal of Nonlinear Science",
-          text: "Yeditha, P.K.; Kasi, V.; Rathinasamy, M.; Agarwal, A. (2020). Forecasting of extreme flood events using different satellite precipitation products and wavelet-based machine learning methods. Chaos: An Interdisciplinary Journal of Nonlinear Science, 30(6), 063115."
-        },
-        {
-          key: "guntu2020chaos2",
-          year: "2020",
-          status: "published",
-          topic: "climate",
-          doi: "10.1063/1.5145055",
-          title: "Wavelet entropy-based evaluation of intrinsic predictability of time series",
-          authors: "Guntu, R.K.; Yeditha, P.K.; Rathinasamy, M.; Perc, M.; Marwan, N.; Kurths, J.; Agarwal, A.",
-          journal: "Chaos: An Interdisciplinary Journal of Nonlinear Science",
-          text: "Guntu, R.K.; Yeditha, P.K.; Rathinasamy, M.; Perc, M.; Marwan, N.; Kurths, J.; Agarwal, A. (2020). Wavelet entropy-based evaluation of intrinsic predictability of time series. Chaos: An Interdisciplinary Journal of Nonlinear Science, 30(3), 033117."
-        }
-      ];
-
-      const conferences = [
-        { date: "Apr 2025", venue: "EGU General Assembly, Vienna, Austria", cat: "egu", title: "A rainfall-induced multi-hazard framework integrating flood, landslide, and their cascading effects: Application to Saint Vincent Island." },
-        { date: "Apr 2024", venue: "EGU General Assembly, Vienna, Austria", cat: "egu", title: "A multi-hazard framework integrating flood and landslide early warning systems: Application to the Tordera River basin (Catalonia, Spain)." },
-        { date: "Mar 2022", venue: "Roorkee Water Conclave, India", cat: "other", title: "Forecasting of extreme flood events using different satellite precipitation products and wavelet-based machine learning methods." },
-        { date: "Jan 2022", venue: "ETWREE, MVGR, India", cat: "other", title: "Application of deep learning for rainfall-runoff modelling in two river basins in India." },
-        { date: "Dec 2021", venue: "AGU Fall Meeting", cat: "agu", title: "Wavelet-based hybrid models for climatic downscaling of daily precipitation." },
-        { date: "Dec 2021", venue: "AGU Fall Meeting", cat: "agu", title: "Rainfall-runoff modelling for two Indian catchments with satellite rainfall products using machine-learning approaches." },
-        { date: "Apr 2021", venue: "EGU General Assembly (online)", cat: "egu", title: "Disentangling spatiotemporal characteristics of six different unregulated streamflow stations in India." },
-        { date: "Dec 2019", venue: "HYDRO International Conference, India", cat: "other", title: "Daily precipitation downscaling for Krishna River basin." },
-        { date: "Mar 2018", venue: "Parivrita 2018, India", cat: "other", title: "Urban flood modelling for a small catchment using SWMM." },
-        { date: "Dec 2017", venue: "HYDRO International Conference, India", cat: "other", title: "Time-series analysis of streamflow using wavelets." },
-        { date: "Mar 2017", venue: "Water Conclave, India", cat: "other", title: "Applications of wavelets and hybrid models in analysis of patterns in rainfall and streamflow." }
-      ];
-
-      const topicLabels = {
-        cascading: "Cascading & Multi-Hazard",
-        hydroinformatics: "Hydroinformatics & ML",
-        climate: "Climate & Hydrology"
-      };
-
-      function buildBibtex(p) {
-        return "@article{" + p.key + ",\n" +
-          "  title={" + p.title + "},\n" +
-          "  author={" + p.authors.replace(/;\s*/g, " and ") + "},\n" +
-          "  journal={" + p.journal + "},\n" +
-          "  year={" + p.year + "}" +
-          (p.doi ? ",\n  doi={" + p.doi + "}" : "") +
-          (p.status === "review" ? ",\n  note={Under review}" : "") +
-          "\n}";
-      }
-
-      function copyText(text) {
-        const el = document.createElement("textarea");
-        el.value = text;
-        el.setAttribute("readonly", "");
-        el.style.position = "absolute";
-        el.style.left = "-9999px";
-        document.body.appendChild(el);
-        el.select();
-        let ok = false;
-        try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
-        document.body.removeChild(el);
-        return ok;
-      }
-
-      let currentStage = "rainfall";
-
-      function renderStage(key) {
-        currentStage = key;
-        const d = stages[key];
-        document.getElementById("stage-badge").textContent = d.badge;
-        document.getElementById("stage-title").textContent = d.title;
-        document.getElementById("stage-desc").textContent = d.desc;
-        document.getElementById("stage-tools").textContent = d.tools;
-        document.getElementById("stage-links").textContent = d.links;
-        document.querySelectorAll(".stage-btn").forEach((btn) => {
-          const active = btn.getAttribute("data-stage") === key;
-          btn.classList.toggle("border-2", active);
-          btn.classList.toggle("border-hydro", active);
-          btn.classList.toggle("bg-hydroSoft", active);
-          btn.classList.toggle("border", !active);
-          btn.classList.toggle("border-line", !active);
-          btn.classList.toggle("bg-surface", !active);
+    function renderChain() {
+      const container = document.getElementById("chain-stages");
+      container.innerHTML = "";
+      chainStages.forEach((stage, idx) => {
+        const isActive = stage.id === activeStageId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "flex-1 rounded-2xl border p-4 text-left transition-all " +
+          (isActive
+            ? "border-hydro bg-surface shadow-md ring-1 ring-hydro"
+            : "border-line bg-surface/80 hover:border-hydro/60 hover:bg-surface");
+        btn.innerHTML =
+          `<div class="text-[11px] font-semibold uppercase tracking-wider ${isActive ? "text-hydro" : "text-muted"}">${stage.step}</div>` +
+          `<div class="mt-1 font-serif text-base font-semibold text-ink">${stage.title}</div>` +
+          `<div class="mt-1 text-xs text-muted">${stage.short}</div>`;
+        btn.addEventListener("click", () => {
+          activeStageId = stage.id;
+          renderChain();
         });
-      }
+        container.appendChild(btn);
 
-      document.querySelectorAll(".stage-btn").forEach((btn) => {
-        btn.addEventListener("click", () => renderStage(btn.getAttribute("data-stage")));
+        if (idx < chainStages.length - 1) {
+          const arrow = document.createElement("div");
+          arrow.className = "hidden lg:flex items-center justify-center px-1 text-lg font-semibold text-muted";
+          arrow.textContent = "→";
+          container.appendChild(arrow);
+        }
       });
-      renderStage("rainfall");
 
-      document.getElementById("stage-filter-btn").addEventListener("click", () => {
-        const targetTopic = stages[currentStage].filterTopic;
-        pubTopic = targetTopic;
-        document.getElementById("pub-topic-select").value = targetTopic;
+      const current = chainStages.find(s => s.id === activeStageId) || chainStages[0];
+      document.getElementById("detail-badge").textContent = current.badge;
+      document.getElementById("detail-title").textContent = current.title;
+      document.getElementById("detail-desc").textContent = current.desc;
+      document.getElementById("detail-tools").innerHTML = current.tools
+        .map(t => `<span class="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink">${t}</span>`)
+        .join("");
+      document.getElementById("detail-studies").innerHTML = current.studies
+        .map(s => `<li>• ${s}</li>`)
+        .join("");
+
+      const filterBtn = document.getElementById("detail-filter-btn");
+      filterBtn.onclick = () => {
+        pubStatusFilter = "all";
+        pubDomainFilter = current.filterDomain;
+        document.getElementById("pub-domain-select").value = pubDomainFilter;
+        renderPubFilters();
         renderPublications();
         document.getElementById("publications").scrollIntoView({ behavior: "smooth" });
-      });
+      };
+    }
 
-      function renderCase(key) {
-        const c = caseStudies[key];
-        document.getElementById("case-region").textContent = c.region;
-        document.getElementById("case-title").textContent = c.title;
-        document.getElementById("case-summary").textContent = c.summary;
-        document.getElementById("case-hazards").textContent = c.hazards;
-        document.getElementById("case-output").textContent = c.output;
-        document.querySelectorAll(".case-tab-btn").forEach((btn) => {
-          const active = btn.getAttribute("data-case") === key;
-          btn.classList.toggle("border-hydro", active);
-          btn.classList.toggle("bg-hydro", active);
-          btn.classList.toggle("text-white", active);
-          btn.classList.toggle("border-line", !active);
-          btn.classList.toggle("bg-surface", !active);
-          btn.classList.toggle("text-ink", !active);
-        });
-      }
+    function renderCharts() {
+      const t = themes[activeTheme] || themes.coastal;
+      const years = [2020, 2021, 2022, 2023, 2025, 2026];
+      const pubByYear = years.map(y => publications.filter(p => p.year === y && p.status === "published").length);
+      const revByYear = years.map(y => publications.filter(p => p.year === y && p.status === "review").length);
 
-      document.querySelectorAll(".case-tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => renderCase(btn.getAttribute("data-case")));
-      });
-      renderCase("tordera");
-
-      let pubStatus = "all";
-      let pubTopic = "all";
-      let pubQuery = "";
-
-      function renderPublications() {
-        const list = document.getElementById("pub-list");
-        const countMsg = document.getElementById("pub-count-msg");
-        const q = pubQuery.trim().toLowerCase();
-        const filtered = publications.filter((p) => {
-          const okStatus = pubStatus === "all" || p.status === pubStatus;
-          const okTopic = pubTopic === "all" || p.topic === pubTopic;
-          const okQuery = !q || p.text.toLowerCase().includes(q) || p.year.includes(q) || (p.doi && p.doi.toLowerCase().includes(q));
-          return okStatus && okTopic && okQuery;
-        });
-
-        list.innerHTML = "";
-        filtered.forEach((p) => {
-          const li = document.createElement("li");
-          li.className = "rounded-xl border border-line bg-surface p-4 sm:p-5";
-          const statusClass = p.status === "published" ? "bg-hydroSoft text-hydro" : "bg-amberTag text-amberInk";
-          const statusText = p.status === "published" ? "Published" : "Under Review";
-          let doiLink = "";
-          if (p.doi) {
-            doiLink = '<a href="https://doi.org/' + p.doi + '" target="_blank" rel="noopener noreferrer" class="no-print rounded-lg border border-hydro bg-hydroSoft px-2.5 py-1 text-xs font-semibold text-hydro hover:bg-hydro hover:text-white transition-colors">DOI ↗</a>';
-          } else if (p.status === "published") {
-            doiLink = '<a href="https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title) + '" target="_blank" rel="noopener noreferrer" class="no-print rounded-lg border border-hydro bg-hydroSoft px-2.5 py-1 text-xs font-semibold text-hydro hover:bg-hydro hover:text-white transition-colors">Find DOI ↗</a>';
+      const timelineCtx = document.getElementById("timelineChart").getContext("2d");
+      if (timelineChartInstance) timelineChartInstance.destroy();
+      timelineChartInstance = new Chart(timelineCtx, {
+        type: "bar",
+        data: {
+          labels: years.map(String),
+          datasets: [
+            { label: "Published", data: pubByYear, backgroundColor: t.chart[0], borderRadius: 6 },
+            { label: "Under Review", data: revByYear, backgroundColor: t.chart[1], borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, ticks: { color: t.muted }, grid: { display: false } },
+            y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1, color: t.muted }, grid: { color: t.line + "66" } }
+          },
+          plugins: {
+            legend: { labels: { color: t.ink, boxWidth: 12 } }
           }
-          const doiLine = p.doi
-            ? '<div class="mt-1.5 text-xs text-muted">DOI: <a href="https://doi.org/' + p.doi + '" target="_blank" rel="noopener noreferrer" class="font-medium text-hydro hover:underline">' + p.doi + '</a></div>'
-            : "";
-          li.innerHTML =
-            '<div class="flex flex-wrap items-center justify-between gap-2">' +
-              '<div class="flex flex-wrap items-center gap-2 text-xs">' +
-                '<span class="rounded px-2 py-0.5 font-semibold ' + statusClass + '">' + statusText + '</span>' +
-                '<span class="tabular-nums font-medium text-muted">' + p.year + '</span>' +
-                '<span class="text-muted">· ' + topicLabels[p.topic] + '</span>' +
-              '</div>' +
-              '<div class="flex flex-wrap items-center gap-1.5">' +
-                doiLink +
-                '<button type="button" class="cite-copy no-print rounded-lg border border-line bg-paper px-2.5 py-1 text-xs font-medium text-ink hover:border-hydro hover:text-hydro">Copy Citation</button>' +
-                '<button type="button" class="bibtex-copy no-print rounded-lg border border-line bg-paper px-2.5 py-1 text-xs font-medium text-ink hover:border-hydro hover:text-hydro">BibTeX</button>' +
-              '</div>' +
-            '</div>' +
-            '<p class="mt-2.5 text-sm leading-relaxed text-ink">' + p.text + '</p>' +
-            doiLine;
-          li.querySelector(".cite-copy").addEventListener("click", (e) => {
-            const ok = copyText(p.text + (p.doi ? " https://doi.org/" + p.doi : ""));
-            e.target.textContent = ok ? "Copied!" : "Copy manually";
-            window.setTimeout(() => { e.target.textContent = "Copy Citation"; }, 1600);
-          });
-          li.querySelector(".bibtex-copy").addEventListener("click", (e) => {
-            const ok = copyText(buildBibtex(p));
-            e.target.textContent = ok ? "Copied!" : "Copy manually";
-            window.setTimeout(() => { e.target.textContent = "BibTeX"; }, 1600);
-          });
-          list.appendChild(li);
-        });
+        }
+      });
 
-        countMsg.textContent = filtered.length === 0
-          ? "No manuscripts match the current filters."
-          : "Showing " + filtered.length + " of " + publications.length + " manuscripts.";
-      }
+      const domainCounts = {};
+      publications.forEach(p => {
+        domainCounts[p.domain] = (domainCounts[p.domain] || 0) + 1;
+      });
+      const domainLabels = Object.keys(domainCounts);
+      const domainValues = Object.values(domainCounts);
 
-      document.querySelectorAll(".pub-status-btn").forEach((btn) => {
+      const domainCtx = document.getElementById("domainChart").getContext("2d");
+      if (domainChartInstance) domainChartInstance.destroy();
+      domainChartInstance = new Chart(domainCtx, {
+        type: "doughnut",
+        data: {
+          labels: domainLabels,
+          datasets: [{
+            data: domainValues,
+            backgroundColor: t.chart.slice(0, domainLabels.length),
+            borderColor: t.surface,
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "60%",
+          plugins: {
+            legend: { position: "bottom", labels: { color: t.ink, boxWidth: 12, padding: 10, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                  const pct = Math.round((ctx.raw / total) * 100);
+                  return `${ctx.label}: ${ctx.raw} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderCases() {
+      const tabsEl = document.getElementById("case-tabs");
+      tabsEl.innerHTML = "";
+      caseStudies.forEach(cs => {
+        const isActive = cs.id === activeCaseId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rounded-xl border px-4 py-2 text-xs font-semibold transition-colors " +
+          (isActive
+            ? "border-hydro bg-hydro text-white"
+            : "border-line bg-surface text-ink hover:border-hydro hover:text-hydro");
+        btn.textContent = cs.tab;
         btn.addEventListener("click", () => {
-          pubStatus = btn.getAttribute("data-status");
-          document.querySelectorAll(".pub-status-btn").forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle("border-hydro", active);
-            b.classList.toggle("bg-hydro", active);
-            b.classList.toggle("text-white", active);
-            b.classList.toggle("border-line", !active);
-            b.classList.toggle("bg-paper", !active);
-            b.classList.toggle("text-ink", !active);
-          });
+          activeCaseId = cs.id;
+          renderCases();
+        });
+        tabsEl.appendChild(btn);
+      });
+
+      const current = caseStudies.find(c => c.id === activeCaseId) || caseStudies[0];
+      document.getElementById("case-region").textContent = current.region;
+      document.getElementById("case-title").textContent = current.title;
+      document.getElementById("case-summary").textContent = current.summary;
+      document.getElementById("case-processes").innerHTML = current.processes
+        .map(p => `<span class="rounded-lg bg-wash px-2.5 py-1 text-xs font-medium text-ink">${p}</span>`)
+        .join("");
+      document.getElementById("case-bullets").innerHTML = current.bullets
+        .map(b => `<li>• ${b}</li>`)
+        .join("");
+    }
+
+    function initPubDomainSelect() {
+      const sel = document.getElementById("pub-domain-select");
+      const domains = Array.from(new Set(publications.map(p => p.domain)));
+      domains.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", () => {
+        pubDomainFilter = sel.value;
+        renderPublications();
+      });
+    }
+
+    function renderPubFilters() {
+      const el = document.getElementById("pub-status-filters");
+      const items = [
+        { id: "all", label: `All (${publications.length})` },
+        { id: "published", label: `Published (${publications.filter(p => p.status === "published").length})` },
+        { id: "review", label: `Under Review (${publications.filter(p => p.status === "review").length})` }
+      ];
+      el.innerHTML = "";
+      items.forEach(item => {
+        const active = pubStatusFilter === item.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors " +
+          (active ? "border-hydro bg-hydro text-white" : "border-line bg-paper text-ink hover:border-hydro hover:text-hydro");
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => {
+          pubStatusFilter = item.id;
+          renderPubFilters();
           renderPublications();
         });
+        el.appendChild(btn);
+      });
+    }
+
+    function copyText(text, btn, originalLabel) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = originalLabel; }, 1600);
+      }).catch(() => {
+        btn.textContent = "Copy failed";
+        setTimeout(() => { btn.textContent = originalLabel; }, 1600);
+      });
+    }
+
+    function buildBibtex(p) {
+      return `@article{${p.key},\n  title={${p.title}},\n  author={${p.authors}},\n  journal={${p.journal}},\n  year={${p.year}}${p.doi ? `,\n  doi={${p.doi.replace("https://doi.org/", "")}}` : ""}\n}`;
+    }
+
+    function renderPublications() {
+      const q = pubSearchQuery.trim().toLowerCase();
+      const filtered = publications.filter(p => {
+        if (pubStatusFilter !== "all" && p.status !== pubStatusFilter) return false;
+        if (pubDomainFilter !== "all" && p.domain !== pubDomainFilter) return false;
+        if (q && !(p.title + " " + p.authors + " " + p.journal + " " + p.domain).toLowerCase().includes(q)) return false;
+        return true;
       });
 
-      document.getElementById("pub-topic-select").addEventListener("change", (e) => {
-        pubTopic = e.target.value;
-        renderPublications();
-      });
+      document.getElementById("pub-count").textContent = `Showing ${filtered.length} of ${publications.length} manuscripts`;
+      const list = document.getElementById("pub-list");
+      list.innerHTML = "";
 
-      document.getElementById("pub-search").addEventListener("input", (e) => {
-        pubQuery = e.target.value;
-        renderPublications();
-      });
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="rounded-2xl border border-line bg-surface p-6 text-center text-sm text-muted">No manuscripts match your current filter.</div>`;
+        return;
+      }
 
+      filtered.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "rounded-2xl border border-line bg-surface p-5 shadow-sm";
+        const statusBadge = p.status === "published"
+          ? `<span class="rounded-full bg-hydroSoft px-2.5 py-0.5 text-[11px] font-semibold text-hydro">Published · ${p.year}</span>`
+          : `<span class="rounded-full bg-amberTag px-2.5 py-0.5 text-[11px] font-semibold text-amberInk">Under Review · ${p.year}</span>`;
+        const doiBtn = p.doi
+          ? `<a href="${p.doi}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-hydro bg-hydroSoft/70 px-2.5 py-1 text-xs font-semibold text-hydro hover:bg-hydro hover:text-white transition-colors">DOI ↗</a>`
+          : "";
+        card.innerHTML =
+          `<div class="flex flex-wrap items-center gap-2">${statusBadge}<span class="rounded-full bg-wash px-2.5 py-0.5 text-[11px] font-medium text-ink">${p.domain}</span></div>` +
+          `<h3 class="mt-2 font-serif text-lg font-semibold leading-snug text-ink">${p.title}</h3>` +
+          `<p class="mt-1.5 text-xs text-muted">${p.authors}</p>` +
+          `<p class="mt-1 text-xs font-medium text-ink italic">${p.journal}${p.note ? ` (${p.note})` : ""}</p>` +
+          `<div class="no-print mt-3 flex flex-wrap items-center gap-2">${doiBtn}` +
+          `<button type="button" class="copy-cite-btn rounded-lg border border-line bg-paper px-2.5 py-1 text-xs font-medium text-ink hover:border-hydro hover:text-hydro transition-colors">Copy Citation</button>` +
+          `<button type="button" class="copy-bib-btn rounded-lg border border-line bg-paper px-2.5 py-1 text-xs font-medium text-ink hover:border-hydro hover:text-hydro transition-colors">Copy BibTeX</button></div>`;
+
+        const citeBtn = card.querySelector(".copy-cite-btn");
+        citeBtn.addEventListener("click", () => {
+          const text = `${p.authors} (${p.year}). ${p.title}. ${p.journal}.${p.doi ? " " + p.doi : ""}`;
+          copyText(text, citeBtn, "Copy Citation");
+        });
+        const bibBtn = card.querySelector(".copy-bib-btn");
+        bibBtn.addEventListener("click", () => {
+          copyText(buildBibtex(p), bibBtn, "Copy BibTeX");
+        });
+        list.appendChild(card);
+      });
+    }
+
+    function renderConfFilters() {
+      const el = document.getElementById("conf-filters");
+      const cats = [
+        { id: "all", label: `All (${conferences.length})` },
+        { id: "EGU", label: `EGU (${conferences.filter(c => c.venue === "EGU").length})` },
+        { id: "AGU", label: `AGU (${conferences.filter(c => c.venue === "AGU").length})` },
+        { id: "Other", label: `Other (${conferences.filter(c => c.venue === "Other").length})` }
+      ];
+      el.innerHTML = "";
+      cats.forEach(cat => {
+        const active = confFilter === cat.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors " +
+          (active ? "border-hydro bg-hydro text-white" : "border-line bg-surface text-ink hover:border-hydro hover:text-hydro");
+        btn.textContent = cat.label;
+        btn.addEventListener("click", () => {
+          confFilter = cat.id;
+          renderConfFilters();
+          renderConferences();
+        });
+        el.appendChild(btn);
+      });
+    }
+
+    function renderConferences() {
+      const list = document.getElementById("conf-list");
+      const filtered = confFilter === "all" ? conferences : conferences.filter(c => c.venue === confFilter);
+      list.innerHTML = filtered.map(c => {
+        const doiHtml = c.doi
+          ? `<a href="${c.doi}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex rounded-lg border border-hydro bg-hydroSoft/70 px-2 py-0.5 text-[11px] font-semibold text-hydro hover:bg-hydro hover:text-white transition-colors">DOI ↗</a>`
+          : "";
+        return `<article class="rounded-2xl border border-line bg-surface p-4 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-wash px-2.5 py-0.5 text-[11px] font-semibold text-ink">${c.venue}</span>
+            <span class="text-xs font-medium text-muted">${c.year}</span>
+          </div>
+          <h3 class="mt-2 text-sm font-semibold leading-snug text-ink">${c.title}</h3>
+          <p class="mt-1 text-xs text-muted">${c.detail}</p>
+          ${doiHtml}
+        </article>`;
+      }).join("");
+    }
+
+    function renderSkills() {
+      document.getElementById("skills-grid").innerHTML = skills.map(s =>
+        `<div class="rounded-xl bg-wash/60 p-4">
+          <h4 class="text-sm font-semibold text-ink">${s.title}</h4>
+          <p class="mt-1.5 text-xs leading-relaxed text-muted">${s.items}</p>
+        </div>`
+      ).join("");
+    }
+
+    document.querySelectorAll(".theme-swatch").forEach(btn => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+    });
+
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const mobileNav = document.getElementById("mobile-nav");
+    mobileBtn.addEventListener("click", () => {
+      const open = mobileNav.classList.toggle("hidden") === false;
+      mobileBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.add("hidden");
+        mobileBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("print-cv-btn").addEventListener("click", () => window.print());
+    document.getElementById("pub-search").addEventListener("input", e => {
+      pubSearchQuery = e.target.value;
       renderPublications();
+    });
 
-      function renderConferences(cat) {
-        const list = document.getElementById("conf-list");
-        list.innerHTML = "";
-        conferences.filter((c) => cat === "all" || c.cat === cat).forEach((c) => {
-          const li = document.createElement("li");
-          li.className = "rounded-xl border border-line bg-surface p-4";
-          li.innerHTML =
-            '<div class="flex flex-wrap items-center justify-between gap-2 text-xs">' +
-              '<span class="rounded bg-hydroSoft px-2 py-0.5 font-semibold text-hydro tabular-nums">' + c.date + '</span>' +
-              '<span class="font-medium text-muted">' + c.venue + '</span>' +
-            '</div>' +
-            '<p class="mt-2 text-sm leading-relaxed text-ink">' + c.title + '</p>';
-          list.appendChild(li);
-        });
-      }
-
-      document.querySelectorAll(".conf-filter-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const cat = btn.getAttribute("data-conf");
-          document.querySelectorAll(".conf-filter-btn").forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle("border-hydro", active);
-            b.classList.toggle("bg-hydro", active);
-            b.classList.toggle("text-white", active);
-            b.classList.toggle("border-line", !active);
-            b.classList.toggle("bg-surface", !active);
-            b.classList.toggle("text-ink", !active);
-          });
-          renderConferences(cat);
-        });
+    const sections = document.querySelectorAll("main section[id]");
+    const navLinks = document.querySelectorAll(".nav-link");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 110;
+        if (window.scrollY >= top) current = sec.getAttribute("id");
       });
-      renderConferences("all");
-
-      function wrapLabel(label) {
-        if (label.length <= 16) return label;
-        const words = label.split(" ");
-        const lines = [];
-        let line = "";
-        words.forEach((w) => {
-          if ((line + " " + w).trim().length > 16) {
-            if (line) lines.push(line);
-            line = w;
-          } else {
-            line = (line + " " + w).trim();
-          }
-        });
-        if (line) lines.push(line);
-        return lines;
-      }
-
-      let yearChart = null;
-      let topicChart = null;
-
-      if (window.Chart) {
-        const yearCtx = document.getElementById("yearChart").getContext("2d");
-        yearChart = new Chart(yearCtx, {
-          type: "bar",
-          data: {
-            labels: ["2020", "2021", "2022", "2023", "2025", "2026"],
-            datasets: [
-              { label: "Published", data: [2, 1, 2, 1, 0, 0], backgroundColor: themes.coastal.chart1, borderRadius: 4 },
-              { label: "Under Review", data: [0, 0, 0, 0, 1, 1], backgroundColor: themes.coastal.review, borderRadius: 4 }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-              x: { stacked: true, grid: { display: false }, ticks: { color: themes.coastal.muted } },
-              y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1, color: themes.coastal.muted } }
-            },
-            plugins: {
-              legend: { position: "bottom", labels: { color: themes.coastal.ink } },
-              tooltip: {
-                enabled: true,
-                callbacks: {
-                  label: function (ctx) {
-                    return " " + ctx.dataset.label + ": " + ctx.raw + " manuscript" + (ctx.raw === 1 ? "" : "s");
-                  }
-                }
-              }
-            }
-          }
-        });
-
-        const topicCtx = document.getElementById("topicChart").getContext("2d");
-        topicChart = new Chart(topicCtx, {
-          type: "doughnut",
-          data: {
-            labels: [
-              wrapLabel("Cascading & Multi-Hazard"),
-              wrapLabel("Hydroinformatics & ML"),
-              wrapLabel("Climate & Hydrology")
-            ],
-            datasets: [
-              {
-                data: [2, 3, 3],
-                backgroundColor: [themes.coastal.chart1, themes.coastal.chart2, themes.coastal.chart3],
-                borderWidth: 2,
-                borderColor: themes.coastal.surface
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: "60%",
-            plugins: {
-              legend: { position: "bottom", labels: { color: themes.coastal.ink } },
-              tooltip: {
-                enabled: true,
-                callbacks: {
-                  label: function (ctx) {
-                    const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
-                    const pct = Math.round((ctx.raw / total) * 100);
-                    return " " + ctx.raw + " manuscripts (" + pct + "%)";
-                  }
-                }
-              }
-            }
-          }
-        });
-      }
-
-      function applyTheme(name) {
-        const t = themes[name];
-        if (!t) return;
-        const root = document.documentElement;
-        root.style.setProperty("--c-paper", t.paper);
-        root.style.setProperty("--c-altbg", t.altbg);
-        root.style.setProperty("--c-surface", t.surface);
-        root.style.setProperty("--c-wash", t.wash);
-        root.style.setProperty("--c-ink", t.ink);
-        root.style.setProperty("--c-muted", t.muted);
-        root.style.setProperty("--c-accent", t.accent);
-        root.style.setProperty("--c-accent-dark", t.dark);
-        root.style.setProperty("--c-accent-soft", t.soft);
-        root.style.setProperty("--c-line", t.line);
-
-        document.querySelectorAll(".theme-swatch").forEach((sw) => {
-          const active = sw.getAttribute("data-theme") === name;
-          sw.classList.toggle("border-2", active);
-          sw.classList.toggle("border-ink", active);
-          sw.classList.toggle("border", !active);
-          sw.classList.toggle("border-line", !active);
-        });
-
-        if (yearChart) {
-          yearChart.data.datasets[0].backgroundColor = t.chart1;
-          yearChart.data.datasets[1].backgroundColor = t.review;
-          yearChart.options.scales.x.ticks.color = t.muted;
-          yearChart.options.scales.y.ticks.color = t.muted;
-          yearChart.options.plugins.legend.labels.color = t.ink;
-          yearChart.update();
-        }
-        if (topicChart) {
-          topicChart.data.datasets[0].backgroundColor = [t.chart1, t.chart2, t.chart3];
-          topicChart.data.datasets[0].borderColor = t.surface;
-          topicChart.options.plugins.legend.labels.color = t.ink;
-          topicChart.update();
-        }
-        try { localStorage.setItem("pky-theme", name); } catch (_) {}
-      }
-
-      document.querySelectorAll(".theme-swatch").forEach((sw) => {
-        sw.addEventListener("click", () => applyTheme(sw.getAttribute("data-theme")));
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
       });
+    }, { passive: true });
 
-      try {
-        const savedTheme = localStorage.getItem("pky-theme");
-        if (savedTheme && themes[savedTheme]) applyTheme(savedTheme);
-      } catch (_) {}
-
-      document.querySelectorAll(".copy-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const val = btn.getAttribute("data-copy");
-          const ok = copyText(val);
-          document.getElementById("toast-msg").textContent = ok ? "Copied " + val + " to clipboard." : val;
-        });
-      });
-
-      document.getElementById("print-cv-btn").addEventListener("click", () => window.print());
-
-      const menuBtn = document.getElementById("mobile-menu-btn");
-      const mobileNav = document.getElementById("mobile-nav");
-      menuBtn.addEventListener("click", () => {
-        const expanded = menuBtn.getAttribute("aria-expanded") === "true";
-        menuBtn.setAttribute("aria-expanded", String(!expanded));
-        mobileNav.classList.toggle("hidden", expanded);
-      });
-      mobileNav.querySelectorAll(".mobile-link").forEach((link) => {
-        link.addEventListener("click", () => {
-          menuBtn.setAttribute("aria-expanded", "false");
-          mobileNav.classList.add("hidden");
-        });
-      });
-
-      const sections = document.querySelectorAll("main section[id]");
-      const navLinks = document.querySelectorAll(".nav-link");
-      window.addEventListener("scroll", () => {
-        let current = "";
-        sections.forEach((sec) => {
-          if (window.scrollY >= sec.offsetTop - 120) {
-            current = sec.getAttribute("id");
-          }
-        });
-        navLinks.forEach((link) => {
-          link.classList.toggle("active", link.getAttribute("href") === "#" + current);
-        });
-      }, { passive: true });
-    })();
+    initPubDomainSelect();
+    renderChain();
+    renderCases();
+    renderPubFilters();
+    renderPublications();
+    renderConfFilters();
+    renderConferences();
+    renderSkills();
+    applyTheme(activeTheme);
   </script>
 </body>
 </html>
