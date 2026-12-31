@@ -1,8 +1,5 @@
 <!DOCTYPE html>
 <!-- Chosen Palette: Rich Theme Switcher (Default: Coastal Mist; Options: Warm Sand, Botanical Sage, Soft Slate) persisted in localStorage, updating backgrounds, cards, washes, accents, and Chart.js visualizations. -->
-<!-- Application Structure Plan: Thematic single-page interactive portfolio designed for postdoctoral committees, LinkedIn visitors, and research collaborators. Moves from an executive overview and summary KPIs into (1) an institutional emblem strip, (2) an interactive 4-stage Cascading Hazard Chain diagram with cross-links to the Publications Explorer, (3) interactive Research Analytics via Chart.js canvases, (4) a tabbed Case Studies & Funded Projects explorer (PARATUS & LANDSCADE), (5) a searchable, multi-filter Publications Explorer with one-click plain-text & BibTeX citation copy plus direct verified DOI links, (6) a filterable Conference Contributions section with EGU DOIs, (7) Career Journey, Education & Technical Expertise matrix, and (8) Contact with styled emblem links (phone number omitted). -->
-<!-- Visualization & Content Choices: 1) Profile KPIs -> Goal: Inform -> Styled HTML stat cards. 2) Institutional & Profile Badges -> Goal: Inform/Identify -> Styled HTML/CSS typographic monogram emblems (NO SVG). 3) Cascading Hazard Chain -> Goal: Organize/Relationships -> Responsive HTML/CSS/Tailwind 4-stage flow with dynamic detail panel and cross-filter button to Publications. 4) Publications Timeline -> Goal: Change/Compare -> Chart.js Stacked Bar Chart (Canvas) synced to active theme. 5) Research Domain Split -> Goal: Inform/Compare -> Chart.js Doughnut Chart (Canvas) synced to active theme with count + percentage tooltips. 6) Case Studies Switcher -> Goal: Compare -> JS-powered tab panel. 7) Publications & Conferences Explorers -> Goal: Organize -> Filterable HTML lists with JS state. -->
-<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -110,20 +107,27 @@
   </style>
 </head>
 <body class="antialiased selection:bg-hydroSoft selection:text-hydroDark overflow-x-hidden">
+  <!-- Sticky Top Navigation Bar with Direct Download CV & Theme Switcher -->
   <header class="no-print sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
       <a href="#overview" class="font-serif text-lg font-semibold tracking-tight text-ink hover:text-hydro transition-colors">
         Pavan Kumar Yeditha
       </a>
-      <div class="hidden items-center gap-4 md:flex">
-        <nav aria-label="Primary navigation" class="flex items-center gap-4 text-sm font-medium text-muted">
+      <div class="hidden items-center gap-3 md:flex">
+        <nav aria-label="Primary navigation" class="flex items-center gap-3.5 text-sm font-medium text-muted">
           <a href="#framework" class="nav-link hover:text-hydro transition-colors">Hazard Chain</a>
-          <a href="#analytics" class="nav-link hover:text-hydro transition-colors">Analytics</a>
           <a href="#case-studies" class="nav-link hover:text-hydro transition-colors">Projects</a>
           <a href="#publications" class="nav-link hover:text-hydro transition-colors">Publications</a>
           <a href="#conferences" class="nav-link hover:text-hydro transition-colors">Conferences</a>
           <a href="#experience" class="nav-link hover:text-hydro transition-colors">Experience</a>
-          <a href="#contact" class="rounded-lg bg-hydro px-3.5 py-1.5 text-white hover:bg-hydroDark transition-colors">Contact</a>
+          <a
+            href="CV_Pavan_Kumar_Yeditha.pdf"
+            download="CV_Pavan_Kumar_Yeditha.pdf"
+            class="rounded-lg border border-hydro bg-hydroSoft px-3 py-1.5 text-xs font-semibold text-hydro hover:bg-hydro hover:text-white transition-colors"
+          >
+            Download CV
+          </a>
+          <a href="#contact" class="nav-link rounded-lg bg-hydro px-3.5 py-1.5 text-white hover:bg-hydroDark transition-colors">Contact</a>
         </nav>
         <div class="flex items-center gap-2 border-l border-line pl-3" title="Switch background &amp; surface theme">
           <button type="button" data-theme="coastal" aria-label="Coastal Mist theme" class="theme-swatch flex h-5 w-5 overflow-hidden rounded-full border-2 border-ink" title="Coastal Mist">
@@ -148,14 +152,17 @@
         ☰ Menu
       </button>
     </div>
+    <!-- Mobile Navigation Drawer -->
     <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden border-t border-line bg-surface px-4 py-3 md:hidden">
       <div class="flex flex-col gap-1 text-sm font-medium text-muted">
         <a href="#framework" class="mobile-link rounded-lg px-3 py-2 hover:bg-wash hover:text-hydro">Hazard Chain</a>
-        <a href="#analytics" class="mobile-link rounded-lg px-3 py-2 hover:bg-wash hover:text-hydro">Analytics</a>
         <a href="#case-studies" class="mobile-link rounded-lg px-3 py-2 hover:bg-wash hover:text-hydro">Projects</a>
         <a href="#publications" class="mobile-link rounded-lg px-3 py-2 hover:bg-wash hover:text-hydro">Publications</a>
         <a href="#conferences" class="mobile-link rounded-lg px-3 py-2 hover:bg-wash hover:text-hydro">Conferences</a>
         <a href="#experience" class="mobile-link rounded-lg px-3 py-2 hover:bg-wash hover:text-hydro">Experience</a>
+        <a href="CV_Pavan_Kumar_Yeditha.pdf" download="CV_Pavan_Kumar_Yeditha.pdf" class="mobile-link mt-1 rounded-lg border border-hydro bg-hydroSoft px-3 py-2 text-center font-semibold text-hydro hover:bg-hydro hover:text-white">
+          Download CV
+        </a>
         <a href="#contact" class="mobile-link mt-1 rounded-lg bg-hydro px-3 py-2 text-center text-white hover:bg-hydroDark">Contact</a>
         <div class="mt-2 flex items-center gap-2 border-t border-line px-3 pt-2">
           <span class="text-xs text-muted">Theme:</span>
@@ -181,81 +188,36 @@
   </header>
 
   <main>
+    <!-- Hero Section: Directly starts with H1 heading, no pill badge, no button row, no social links, full-height portrait matching text height -->
     <section id="overview" class="border-b border-line bg-paper py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          <div class="lg:col-span-8">
-            <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1 text-xs font-medium text-hydro">
-              ● Barcelona, Spain · Universitat Politècnica de Catalunya (UPC)
-            </p>
+        <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+          <div class="flex flex-col justify-center lg:col-span-8">
             <h1 class="font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
               Cascading Hazards, Hydrology &amp; Hydroinformatics
             </h1>
             <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
               Civil engineering and hydroinformatics researcher specialising in <strong>rainfall-triggered cascading hazards, flood–landslide interaction, and scenario-based risk assessment</strong>. Doctoral researcher at UPC (expected February 2027), developing regional-scale computational frameworks that integrate hydrological modelling, landslide processes, geospatial data, and uncertainty quantification.
             </p>
-            <div class="no-print mt-6 flex flex-wrap gap-3">
-              <a href="#publications" class="rounded-xl bg-hydro px-5 py-2.5 text-sm font-semibold text-white hover:bg-hydroDark transition-colors">
-                Explore Publications
-              </a>
-              <a href="#conferences" class="rounded-xl border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
-                Conferences (11)
-              </a>
-              <a href="CV_Pavan_Kumar_Yeditha.pdf" download="Pavan_Kumar_Yeditha_CV.pdf" class="rounded-xl border border-hydro bg-hydroSoft px-5 py-2.5 text-sm font-semibold text-hydro hover:bg-hydro hover:text-white transition-colors">
-                Download CV (PDF) ↓
-              </a>
-              <button id="print-cv-btn" type="button" class="rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-medium text-muted hover:border-hydro hover:text-hydro transition-colors" title="Print this web page">
-                Print Page
-              </button>
-            </div>
-            <div class="no-print mt-5 flex flex-wrap items-center gap-2.5">
-              <a href="https://www.linkedin.com/in/pavan-kumar-yeditha-06a638123/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
-                <span class="inline-flex h-5 w-5 items-center justify-center rounded text-[11px] font-bold text-white" style="background:#0a66c2">in</span>
-                LinkedIn
-              </a>
-              <a href="https://scholar.google.com/citations?user=V9JaPnoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
-                <span class="inline-flex h-5 w-5 items-center justify-center rounded text-[11px] font-bold text-white" style="background:#4285f4">GS</span>
-                Google Scholar
-              </a>
-              <a href="https://orcid.org/0000-0002-1657-8507" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
-                <span class="inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-white" style="background:#a6ce39">iD</span>
-                ORCID
-              </a>
-              <a href="https://www.youtube.com/@myknowledgespace" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
-                <span class="inline-flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold text-white" style="background:#ff0000">▶</span>
-                My Knowledge Space
-              </a>
-              <a href="https://github.com/pavankumar5151" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
-                <span class="inline-flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold text-white" style="background:#24292f">GH</span>
-                GitHub
-              </a>
-              <a href="https://futur.upc.edu/PavanKumarYeditha" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:border-hydro hover:text-hydro transition-colors">
-                <span class="inline-flex h-5 w-5 items-center justify-center rounded text-[9px] font-bold text-white" style="background:#007bc0">UPC</span>
-                UPC Futur
-              </a>
-            </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 lg:col-span-4">
-            <div class="rounded-2xl border border-line bg-surface p-4 shadow-sm">
-              <div class="tabular-nums font-serif text-3xl font-semibold text-hydro">6</div>
-              <div class="mt-1 text-xs font-medium text-muted">Published Journal Articles</div>
-            </div>
-            <div class="rounded-2xl border border-line bg-surface p-4 shadow-sm">
-              <div class="tabular-nums font-serif text-3xl font-semibold text-amberInk">2</div>
-              <div class="mt-1 text-xs font-medium text-muted">Manuscripts Under Review</div>
-            </div>
-            <div class="rounded-2xl border border-line bg-surface p-4 shadow-sm">
-              <div class="tabular-nums font-serif text-3xl font-semibold text-hydro">11</div>
-              <div class="mt-1 text-xs font-medium text-muted">Conference Contributions</div>
-            </div>
-            <div class="rounded-2xl border border-line bg-surface p-4 shadow-sm">
-              <div class="tabular-nums font-serif text-2xl font-semibold text-ink">Feb 2027</div>
-              <div class="mt-1 text-xs font-medium text-muted">Expected PhD Completion</div>
+          <div class="flex lg:col-span-4">
+            <div class="relative h-full min-h-[220px] w-full overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
+              <img
+                src="assets/portrait.jpg"
+                alt="Portrait of Pavan Kumar Yeditha"
+                class="absolute inset-0 h-full w-full object-cover object-top"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden h-full w-full flex-col items-center justify-center bg-hydroSoft px-4 text-center">
+                <span class="font-serif text-5xl font-semibold tracking-tight text-hydro">PK</span>
+                <span class="mt-2 text-xs font-medium text-muted">Upload assets/portrait.jpg</span>
+              </div>
             </div>
           </div>
         </div>
 
+        <!-- Academic & Research Affiliations -->
         <div class="mt-10 rounded-2xl border border-line bg-surface p-4 sm:p-5">
           <div class="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Academic &amp; Research Affiliations</div>
           <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -304,23 +266,28 @@
           </div>
         </div>
 
-        <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">🌧️ Rainfall-triggered cascading hazard modelling</div>
-          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">⛰️ Flood–landslide interaction &amp; impact assessment</div>
-          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">🌊 Hydrological, hydraulic &amp; sediment transport</div>
-          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">🚨 Flood hazard &amp; early-warning assessment</div>
-          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">🗺️ Scenario-based natural hazard &amp; risk assessment</div>
-          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">🛰️ Satellite precipitation &amp; climate data analysis</div>
-          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">🧭 Geospatial modelling &amp; remote-sensing integration</div>
-          <div class="rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-xs font-medium text-ink">📊 Sensitivity, uncertainty &amp; scenario analysis</div>
+        <!-- Research Topics & Domains -->
+        <div class="mt-6 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+          <div class="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Research Topics &amp; Domains</div>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-xl border border-line bg-paper/70 px-3.5 py-2.5 text-xs font-medium text-ink">🌧️ Rainfall-triggered cascading hazard modelling</div>
+            <div class="rounded-xl border border-line bg-paper/70 px-3.5 py-2.5 text-xs font-medium text-ink">⛰️ Flood–landslide interaction &amp; impact assessment</div>
+            <div class="rounded-xl border border-line bg-paper/70 px-3.5 py-2.5 text-xs font-medium text-ink">🌊 Hydrological, hydraulic &amp; sediment transport</div>
+            <div class="rounded-xl border border-line bg-paper/70 px-3.5 py-2.5 text-xs font-medium text-ink">🚨 Flood hazard &amp; early-warning assessment</div>
+            <div class="rounded-xl border border-line bg-paper/70 px-3.5 py-2.5 text-xs font-medium text-ink">🗺️ Scenario-based natural hazard &amp; risk assessment</div>
+            <div class="rounded-xl border border-line bg-paper/70 px-3.5 py-2.5 text-xs font-medium text-ink">🛰️ Satellite precipitation &amp; climate data analysis</div>
+            <div class="rounded-xl border border-line bg-paper/70 px-3.5 py-2.5 text-xs font-medium text-ink">🧭 Geospatial modelling &amp; remote-sensing integration</div>
+            <div class="rounded-xl border border-line bg-paper/70 px-3.5 py-2.5 text-xs font-medium text-ink">📊 Sensitivity, uncertainty &amp; scenario analysis</div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Interactive Cascading Hazard Chain -->
     <section id="framework" class="border-b border-line bg-altbg py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Conceptual Architecture</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-hydro">Core Methodology</p>
           <h2 class="mt-1 font-serif text-3xl font-semibold tracking-tight text-ink">Interactive Cascading Hazard Chain</h2>
           <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
             This section maps the core scientific workflow from atmospheric rainfall triggers to systemic multi-hazard risk evaluation. Click any stage below to inspect the specific datasets, numerical models, uncertainty dimensions, and jump directly to matching publications.
@@ -354,6 +321,7 @@
       </div>
     </section>
 
+    <!-- Quantitative Snapshot (Chart.js Analytics) -->
     <section id="analytics" class="border-b border-line bg-paper py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
@@ -384,6 +352,7 @@
       </div>
     </section>
 
+    <!-- Case Studies & Funded Projects -->
     <section id="case-studies" class="border-b border-line bg-altbg py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
@@ -443,6 +412,7 @@
       </div>
     </section>
 
+    <!-- Publications Explorer -->
     <section id="publications" class="border-b border-line bg-paper py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
@@ -468,6 +438,7 @@
       </div>
     </section>
 
+    <!-- Conference Contributions -->
     <section id="conferences" class="border-b border-line bg-altbg py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
@@ -483,6 +454,7 @@
       </div>
     </section>
 
+    <!-- Experience, Education & Technical Expertise -->
     <section id="experience" class="border-b border-line bg-paper py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
@@ -635,6 +607,7 @@
       </div>
     </section>
 
+    <!-- Contact & Consolidated Socials -->
     <section id="contact" class="bg-altbg py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
@@ -696,7 +669,7 @@
               <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white" style="background:#24292f">GH</span>
               <div class="min-w-0">
                 <div class="text-sm font-semibold text-ink">GitHub</div>
-                <div class="truncate text-xs text-muted">Code, workflows &amp; pages</div>
+                <div class="truncate text-xs text-muted">pavankumar5151</div>
               </div>
             </a>
             <a href="https://futur.upc.edu/PavanKumarYeditha" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-xl border border-line bg-paper p-3.5 hover:border-hydro transition-colors">
@@ -1162,13 +1135,20 @@
     }
 
     function copyText(text, btn, originalLabel) {
-      navigator.clipboard.writeText(text).then(() => {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
         btn.textContent = "Copied!";
-        setTimeout(() => { btn.textContent = originalLabel; }, 1600);
-      }).catch(() => {
+      } catch (err) {
         btn.textContent = "Copy failed";
-        setTimeout(() => { btn.textContent = originalLabel; }, 1600);
-      });
+      }
+      document.body.removeChild(textarea);
+      setTimeout(() => { btn.textContent = originalLabel; }, 1600);
     }
 
     function buildBibtex(p) {
@@ -1294,14 +1274,14 @@
       });
     });
 
-    document.getElementById("print-cv-btn").addEventListener("click", () => window.print());
     document.getElementById("pub-search").addEventListener("input", e => {
       pubSearchQuery = e.target.value;
       renderPublications();
     });
 
+    // Scroll-spy guard: only observe links with in-page # anchors
     const sections = document.querySelectorAll("main section[id]");
-    const navLinks = document.querySelectorAll(".nav-link");
+    const navLinks = document.querySelectorAll('header nav a.nav-link[href^="#"]');
     window.addEventListener("scroll", () => {
       let current = "";
       sections.forEach(sec => {
